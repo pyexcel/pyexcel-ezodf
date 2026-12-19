@@ -135,6 +135,40 @@ TABLE_REP_7x11_ALL_LESS_MAXCOUNT = """
 """
 
 class TestExpandAllLessMaxcount(unittest.TestCase):
+    def test_large_gap_within_existing_width(self):
+        table = etree.Element(CN('table:table'))
+        header = etree.SubElement(table, CN('table:table-row'))
+        for _ in range(45):
+            etree.SubElement(header, CN('table:table-cell'))
+        for count in (31, 32, 40):
+            row = etree.SubElement(table, CN('table:table-row'))
+            etree.SubElement(row, CN('table:table-cell'))
+            gap = etree.SubElement(row, CN('table:table-cell'))
+            gap.set(CN('table:number-columns-repeated'), str(count))
+            if count == 40:
+                gap.set(CN('office:value'), '0')
+            value = etree.SubElement(row, CN('table:table-cell'))
+            value.set(CN('office:value'), '4000')
+            padding = etree.SubElement(row, CN('table:table-cell'))
+            padding.set(CN('table:number-columns-repeated'), '16300')
+
+        normalize_table(table)
+        for row, count in zip(get_table_rows(table)[1:], (31, 32, 40)):
+            self.assertEqual(len(row), 45)
+            self.assertEqual(row[count + 1].get(CN('office:value')), '4000')
+            if count == 40:
+                self.assertEqual(row[40].get(CN('office:value')), '0')
+
+    def test_large_gap_does_not_increase_table_width(self):
+        table = etree.Element(CN('table:table'))
+        row = etree.SubElement(table, CN('table:table-row'))
+        gap = etree.SubElement(row, CN('table:table-cell'))
+        gap.set(CN('table:number-columns-repeated'), '16383')
+        etree.SubElement(row, CN('table:table-cell'))
+
+        normalize_table(table)
+        self.assertEqual(len(row), 2)
+
     def test_expand_content(self):
         table = etree.XML(TABLE_REP_7x11_ALL_LESS_MAXCOUNT)
         normalize_table(table, expand="all_less_maxcount", maxcount=(32, 32))

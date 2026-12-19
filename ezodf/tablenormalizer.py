@@ -86,8 +86,35 @@ class _ExpandAllButLast(_ExpandAll):
 class _ExpandAllLessMaxCount(_ExpandAll):
     """ Expand all rows and columns with less than maxcount repetitions.
 
-    Rows and cols with repetitions >= maxcount, occurs only once!
+    Large interior cell runs may use space already needed for row alignment.
     """
+    def normalize(self, xmlrows, maxcount):
+        self.set_maxcount(maxcount)
+        pending = []
+        width = 0
+        for row in xmlrows:
+            gaps = []
+            for cell in row:
+                count = self.expand_cell(cell)
+                if count and cell.getnext() is not None:
+                    gaps.append((cell, count))
+            size = len(row)
+            width = max(width, size)
+            if gaps:
+                pending.append((size, gaps))
+
+        # Restore positions only when the entire run fits in the space
+        # align_table_columns() would otherwise fill with empty cells.
+        for size, gaps in pending:
+            for cell, count in gaps:
+                size += count - 1
+                if size > width:
+                    break
+                self.expand_element(cell, count)
+
+        for row in xmlrows:
+            self.expand_row(row)
+
     def expand_cell(self, xmlcell):
         repeat = RepetitionAttribute(xmlcell)
         count = repeat.cols
@@ -95,7 +122,8 @@ class _ExpandAllLessMaxCount(_ExpandAll):
             del repeat.cols
             self.expand_element(xmlcell, count)
         elif count >= self.maxcols:
-            del repeat.cols # column just appears only one time
+            del repeat.cols
+            return count
 
     def expand_row(self, xmlrow):
         repeat = RepetitionAttribute(xmlrow)
@@ -124,7 +152,7 @@ class TableNormalizer(object):
         'all': expand all rows and columns, many repeated rows/cols blow up your ram
         'all_but_last': expand all but last row and column
         'all_less_maxcount': expand all rows and columns with less than maxcount repetitions
-            rows and cols with repetitions >= maxcount, occurs only once!
+            larger interior cell runs can use existing alignment space
 
         """
         try:
