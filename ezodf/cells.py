@@ -165,8 +165,9 @@ class Cell(GenericWrapper):
 
     def _clear_content(self):
         xmlnode = self.xmlnode
-        for _ in range(len(xmlnode)):
-            del xmlnode[0]
+        for child in list(xmlnode):
+            if child.tag not in (CN('office:annotation'), CN('office:annotation-end')):
+                xmlnode.remove(child)
 
     def _clear_value_attribute(self, value_type):
         try:

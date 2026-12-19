@@ -30,6 +30,19 @@ TABLE_CELL = """
 """
 
 class TestCellAttributes(unittest.TestCase):
+    def test_set_value_preserves_annotation(self):
+        cell = Cell('draft')
+        note = etree.SubElement(cell.xmlnode, CN('office:annotation'))
+        etree.SubElement(note, CN('text:p')).text = 'Check this total'
+
+        cell.set_value(42)
+        self.assertEqual(cell.value, 42)
+        self.assertEqual(cell.plaintext(), '')
+        cell.set_value('final')
+        self.assertEqual(cell.value, 'final')
+        self.assertIs(cell.xmlnode.find(CN('office:annotation')), note)
+        self.assertEqual(note.find(CN('text:p')).text, 'Check this total')
+
     def test_has_TAG(self):
         cell = Cell()
         self.assertEqual(cell.TAG, CN('table:table-cell'))
