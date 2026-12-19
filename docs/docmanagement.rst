@@ -60,7 +60,10 @@ The three strategies are:
   better, but sometimes the penultimate row/column blow up the memory
 - expand strategy = ``'all_less_maxcount'`` - expand all rows/columns with less
   than *maxcount* repetitions, rows/columns with maxcount or more repetitions
-  are replaced by *one* row/column. This is the default strategy, where
+  are replaced by *one* row/column. An interior run of repeated cells
+  is preserved if it fits entirely within the width already required by
+  the other rows. Trailing padding cannot increase that width.
+  This is the default strategy, where
   ``maxcount=(32, 32)``, to set the global parameters see :ref:`global_configuration`
   object.
 
