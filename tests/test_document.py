@@ -24,7 +24,7 @@ from ezodf.filemanager import check_zipfile_for_oasis_validity
 # objects to test
 from ezodf import document, const
 from ezodf.compatibility import StringIO, PY3
-from nose.tools import raises
+import pytest
 
 
 def get_zip_names(zipname):
@@ -57,10 +57,10 @@ class TestDocumentCopy(unittest.TestCase):
 
 class TestMalformedFODS(unittest.TestCase):
 
-    @raises(IOError)
     def test_faked_fods(self):
         infile = getdatafile('fake.fods')
-        document.opendoc(infile)
+        with pytest.raises(IOError):
+            document.opendoc(infile)
 
 
 class TestFlatDocumentCopy(unittest.TestCase):

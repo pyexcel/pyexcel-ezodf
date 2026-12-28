@@ -29,7 +29,8 @@ jobs:
       - name: test
         run: |
           pip freeze
-          nosetests --verbosity=3 --with-coverage --cover-package pyexcel_ezodf --cover-package tests tests   pyexcel_ezodf
+          coverage run --source=ezodf -m pytest tests
+          coverage report --show-missing
       - name: Upload coverage
         uses: codecov/codecov-action@v1
         with:

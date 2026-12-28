@@ -1,3 +1,3 @@
-pip freeze
-nosetests --with-cov --cover-package ezodf --cover-package tests  tests ezodf
+coverage run --source=ezodf -m pytest tests
+coverage report --show-missing
 # && flake8 . --exclude=.moban.d --builtins=unicode,xrange,long

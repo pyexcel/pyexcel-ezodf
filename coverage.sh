@@ -1,2 +1,3 @@
-nosetests-3.1 --with-coverage --cover-package=ezodf
+coverage run --source=ezodf -m pytest tests
+coverage report --show-missing
 

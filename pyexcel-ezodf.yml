@@ -15,9 +15,13 @@ nodocs: true
 dependencies:
   - lxml
   - weakrefset;python_version<"2.7"
+test_dependencies:
+  - pytest
+  - coverage
 keywords:
   - ODF
   - OpenDocumentFormat
   - OpenOffice LibreOffice
 description: |
   A Python package to create/manipulate OpenDocumentFormat files
+use_pytest: true

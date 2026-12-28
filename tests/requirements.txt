@@ -1,4 +1,4 @@
-nose
+pytest
 codecov
 coverage
 flake8

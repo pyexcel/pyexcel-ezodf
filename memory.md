@@ -18,8 +18,8 @@ Read alongside [AGENT.md](AGENT.md), including its changelog and version-bump ru
 
 ## Dependencies, tests and tooling
 - Runtime dependency is `lxml`; requirements additionally declare `weakrefset` only for Python <2.7. The README and packaging metadata are old and list Python 2.6/2.7 and early Python 3 versions; verify current compatibility rather than treating those declarations as current support guidance.
-- Tests are a broad `nose`/unittest suite under `tests/`, covering XML/namespaces, documents, tables, row/column management, text, variables, styles, pages, observers, templates and serialization. Test fixtures/examples and ODF specification files live in `specs/` and `examples/`.
-- `test.sh` runs nosetests with coverage; `Makefile` runs lint before tests. `tox.ini`, `lint.sh`, and `format.sh` define additional environments/checks. Test requirements contain legacy tooling (nose, coverage, flake8, black, isort, moban).
+- Tests are a pytest-collected unittest suite under `tests/`, covering XML/namespaces, documents, tables, row/column management, text, variables, styles, pages, observers, templates and serialization. Test fixtures/examples and ODF specification files live in `specs/` and `examples/`.
+- `test.sh`, `coverage.sh`, and GitHub Actions run pytest with coverage; `tox.ini` uses Python 3.9, 3.12, 3.13 and 3.14 environments. `Makefile` runs lint before tests. Test requirements include pytest, coverage, flake8, black, isort and moban tooling.
 
 ## Generated files and conventions
 - `.moban.yml` imports shared pyexcel-mobans rules and uses `pyexcel-ezodf.yml`. Explicit generated targets include `README.rst`, `setup.py`, `ezodf/_version.py`, `tests/requirements.txt`, and `requirements.txt`. Check the project YAML, local `.moban.d/` templates and inherited configuration before editing generated outputs.

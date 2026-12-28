@@ -47,7 +47,7 @@ Dependencies
   declaration (xlmns:prefix="global:namespace:specifier") in the root element.
   Declarations for unused prefixes are also possible.
 
-* nose <https://nose.readthedocs.org> for testing
+* pytest <https://pytest.org> for testing
 
 For CPython 2.6 compatibility:
 
