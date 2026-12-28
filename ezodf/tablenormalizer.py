@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: table normalizer
 # Created: 14.02.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 import copy
@@ -14,8 +15,10 @@ from .tableutils import get_min_max_cell_count, count_cells_in_row
 from .tableutils import RepetitionAttribute
 from . import const
 
+
 class _ExpandAll:
-    """ Expand all rows and columns, many repeated rows/cols blow up your ram """
+    """Expand all rows and columns, many repeated rows/cols blow up your ram"""
+
     def __init__(self):
         self.set_maxcount(const.DEFAULT_MAXCOUNT)
 
@@ -55,7 +58,8 @@ class _ExpandAll:
 
 
 class _ExpandAllButLast(_ExpandAll):
-    """ Expand all but last row and column. """
+    """Expand all but last row and column."""
+
     def expand_last_cell(self, xmlcell):
         repeat = RepetitionAttribute(xmlcell)
         if repeat.cols > 1:
@@ -67,9 +71,9 @@ class _ExpandAllButLast(_ExpandAll):
             del repeat.rows
 
     def expand_cells(self, xmlrow):
-        for xmlcell in xmlrow[:-1]: # do all cells except last one
+        for xmlcell in xmlrow[:-1]:  # do all cells except last one
             self.expand_cell(xmlcell)
-        if len(xmlrow): # do last cell
+        if len(xmlrow):  # do last cell
             self.expand_last_cell(xmlrow[-1])
 
     def normalize(self, xmlrows, maxcount):
@@ -77,17 +81,19 @@ class _ExpandAllButLast(_ExpandAll):
         for xmlrow in xmlrows:
             self.expand_cells(xmlrow)
 
-        for xmlrow in xmlrows[:-1]: # do all rows except last one
+        for xmlrow in xmlrows[:-1]:  # do all rows except last one
             self.expand_row(xmlrow)
 
-        if len(xmlrows): # do last row
+        if len(xmlrows):  # do last row
             self.expand_last_row(xmlrows[-1])
 
+
 class _ExpandAllLessMaxCount(_ExpandAll):
-    """ Expand all rows and columns with less than maxcount repetitions.
+    """Expand all rows and columns with less than maxcount repetitions.
 
     Rows and cols with repetitions >= maxcount, occurs only once!
     """
+
     def expand_cell(self, xmlcell):
         repeat = RepetitionAttribute(xmlcell)
         count = repeat.cols
@@ -95,7 +101,7 @@ class _ExpandAllLessMaxCount(_ExpandAll):
             del repeat.cols
             self.expand_element(xmlcell, count)
         elif count >= self.maxcols:
-            del repeat.cols # column just appears only one time
+            del repeat.cols  # column just appears only one time
 
     def expand_row(self, xmlrow):
         repeat = RepetitionAttribute(xmlrow)
@@ -104,18 +110,20 @@ class _ExpandAllLessMaxCount(_ExpandAll):
             del repeat.rows
             self.expand_element(xmlrow, count)
         elif count >= self.maxrows:
-            del repeat.rows # row just appears only one time
+            del repeat.rows  # row just appears only one time
+
 
 expand_strategies = {
-    'all': _ExpandAll(),
-    'all_but_last': _ExpandAllButLast(),
-    'all_less_maxcount': _ExpandAllLessMaxCount(),
+    "all": _ExpandAll(),
+    "all_but_last": _ExpandAllButLast(),
+    "all_less_maxcount": _ExpandAllLessMaxCount(),
 }
+
 
 class TableNormalizer(object):
     def __init__(self, xmlnode):
         if not is_table(xmlnode):
-            raise ValueError('invalid xmlnode')
+            raise ValueError("invalid xmlnode")
         self.xmlnode = xmlnode
 
     def expand_repeated_table_content(self, expand, maxcount):
@@ -133,7 +141,6 @@ class TableNormalizer(object):
             raise TypeError("Unknown expand strategy: %s" % expand)
         strategy.normalize(get_table_rows(self.xmlnode), maxcount)
 
-
     def align_table_columns(self):
         def append_cells(xmlrow, count):
             for _ in range(count):
@@ -149,9 +156,12 @@ class TableNormalizer(object):
         if cmin != cmax:
             _align_table_columns(cmax)
 
-def normalize_table(xmlnode, 
-                    expand=const.DEFAULT_TABLE_EXPAND_STRATEGY, 
-                    maxcount=const.DEFAULT_MAXCOUNT):
+
+def normalize_table(
+    xmlnode,
+    expand=const.DEFAULT_TABLE_EXPAND_STRATEGY,
+    maxcount=const.DEFAULT_MAXCOUNT,
+):
     normalizer = TableNormalizer(xmlnode)
     normalizer.expand_repeated_table_content(expand, maxcount)
     normalizer.align_table_columns()

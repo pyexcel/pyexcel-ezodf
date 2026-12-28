@@ -1,13 +1,14 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: text objects
 # Created: 03.01.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
-from.compatibility import is_string
+from .compatibility import is_string
 from .xmlns import CN, register_class, subelement, wrap
 from .base import GenericWrapper, safelen
 from .whitespaces import encode_whitespaces
@@ -18,8 +19,8 @@ from .propertymixins import IntegerWithLowerLimitProperty
 
 @register_class
 class Span(GenericWrapper):
-    TAG = CN('text:span')
-    style_name = StringProperty(CN('text:style-name'))
+    TAG = CN("text:span")
+    style_name = StringProperty(CN("text:style-name"))
 
     def __init__(self, text="", style_name="", xmlnode=None):
         super(Span, self).__init__(xmlnode)
@@ -35,7 +36,7 @@ class Span(GenericWrapper):
         # you detect ALL text changes in this node and all of it child nodes.
         length = safelen(self.xmlnode.text)
         for element in iter(self):
-            length += (element.textlen + safelen(element.xmlnode.tail))
+            length += element.textlen + safelen(element.xmlnode.tail)
         return length
 
     def plaintext(self):
@@ -64,14 +65,15 @@ class Span(GenericWrapper):
 
 @register_class
 class Paragraph(Span):
-    TAG = CN('text:p')
-    cond_style_name = StringProperty(CN('text:cond-style-name'))
-    ID = StringProperty(CN('text:id'))
+    TAG = CN("text:p")
+    cond_style_name = StringProperty(CN("text:cond-style-name"))
+    ID = StringProperty(CN("text:id"))
+
 
 @register_class
 class NumberedParagraph(GenericWrapper, TextNumberingMixin):
-    TAG = CN('text:numbered-paragraph')
-    level = IntegerWithLowerLimitProperty(CN('text:level'), 1)
+    TAG = CN("text:numbered-paragraph")
+    level = IntegerWithLowerLimitProperty(CN("text:level"), 1)
 
     def __init__(self, paragraph=None, xmlnode=None):
         super(NumberedParagraph, self).__init__(xmlnode)
@@ -80,52 +82,58 @@ class NumberedParagraph(GenericWrapper, TextNumberingMixin):
                 if isinstance(paragraph, GenericWrapper):
                     self.append(paragraph)
                 else:
-                    raise TypeError("Parameter 'paragraph' has to be a subclass of class 'GenericWrapper'")
+                    raise TypeError(
+                        "Parameter 'paragraph' has to be a subclass of class 'GenericWrapper'"
+                    )
 
     @property
     def content(self):
-        p = self.xmlnode.find(CN('text:h'))
+        p = self.xmlnode.find(CN("text:h"))
         if p is None:
-            p = subelement(self.xmlnode, CN('text:p'))
+            p = subelement(self.xmlnode, CN("text:p"))
         return wrap(p)
+
 
 @register_class
 class Heading(Span, TextNumberingMixin):
-    TAG = CN('text:h')
-    outline_level = IntegerWithLowerLimitProperty(CN('text:outline-level'), 1)
-    restart_numbering = BooleanProperty(CN('text:restart-numbering'))
-    suppress_numbering = BooleanProperty(CN('text:is-list-header'))
+    TAG = CN("text:h")
+    outline_level = IntegerWithLowerLimitProperty(CN("text:outline-level"), 1)
+    restart_numbering = BooleanProperty(CN("text:restart-numbering"))
+    suppress_numbering = BooleanProperty(CN("text:is-list-header"))
 
     def __init__(self, text="", outline_level=1, style_name="", xmlnode=None):
         super(Heading, self).__init__(text, style_name, xmlnode)
         if xmlnode is None:
             self.outline_level = outline_level
 
+
 @register_class
 class Hyperlink(Span):
-    TAG = CN('text:a')
-    name = StringProperty(CN('office:name'))
-    href = StringProperty(CN('xlink:href'))
+    TAG = CN("text:a")
+    name = StringProperty(CN("office:name"))
+    href = StringProperty(CN("xlink:href"))
 
     def __init__(self, href="", text="", style_name="", xmlnode=None):
         super(Hyperlink, self).__init__(text, style_name, xmlnode)
         if xmlnode is None:
-            if href: self.href = href
-            self.target_frame = '_blank'
+            if href:
+                self.href = href
+            self.target_frame = "_blank"
 
     @property
     def target_frame(self):
-        return self.get_attr(CN('office:target-frame-name'))
+        return self.get_attr(CN("office:target-frame-name"))
+
     @target_frame.setter
     def target_frame(self, framename):
-        self.set_attr(CN('office:target-frame-name'), framename)
-        show = 'new' if framename == '_blank' else 'replace'
-        self.set_attr(CN('xlink:show'), show)
+        self.set_attr(CN("office:target-frame-name"), framename)
+        show = "new" if framename == "_blank" else "replace"
+        self.set_attr(CN("xlink:show"), show)
 
 
 @register_class
 class ListHeader(GenericWrapper):
-    TAG = CN('text:list-header')
+    TAG = CN("text:list-header")
 
     def __init__(self, text="", xmlnode=None):
         super(ListHeader, self).__init__(xmlnode)
@@ -134,19 +142,19 @@ class ListHeader(GenericWrapper):
                 self.append(Paragraph(text))
 
     def plaintext(self):
-        return '\n'.join([e.plaintext() for e in iter(self)])
+        return "\n".join([e.plaintext() for e in iter(self)])
 
 
 @register_class
 class ListItem(ListHeader, TextNumberingMixin):
-    TAG = CN('text:list-item')
+    TAG = CN("text:list-item")
 
 
 @register_class
 class List(GenericWrapper):
-    TAG = CN('text:list')
-    style_name = StringProperty(CN('text:style-name'))
-    continue_numbering = BooleanProperty(CN('text:continue-numbering'))
+    TAG = CN("text:list")
+    style_name = StringProperty(CN("text:style-name"))
+    continue_numbering = BooleanProperty(CN("text:continue-numbering"))
 
     def __init__(self, style_name="", xmlnode=None):
         super(List, self).__init__(xmlnode)
@@ -156,26 +164,27 @@ class List(GenericWrapper):
 
     @property
     def header(self):
-        h = self.xmlnode.find(CN('text:list-header'))
+        h = self.xmlnode.find(CN("text:list-header"))
         return wrap(h) if h is not None else None
+
     @header.setter
     def header(self, header):
-        if header.kind != 'ListHeader':
+        if header.kind != "ListHeader":
             raise TypeError("param 'header' is not a list header.")
-        oldheader = self.xmlnode.find(CN('text:list-header'))
+        oldheader = self.xmlnode.find(CN("text:list-header"))
         if oldheader is not None:
             self.xmlnode.remove(oldheader)
-        self.insert(0, header) # should be first child node
+        self.insert(0, header)  # should be first child node
 
     def iteritems(self):
-        return self.findall(CN('text:list-item'))
+        return self.findall(CN("text:list-item"))
 
 
 @register_class
 class Section(GenericWrapper):
-    TAG = CN('text:section')
-    style_name = StringProperty(CN('text:style-name'))
-    name = StringProperty(CN('text:name'))
+    TAG = CN("text:section")
+    style_name = StringProperty(CN("text:style-name"))
+    name = StringProperty(CN("text:name"))
 
     def __init__(self, name="", style_name="", xmlnode=None):
         super(Section, self).__init__(xmlnode)
@@ -187,9 +196,10 @@ class Section(GenericWrapper):
 
     @property
     def protected(self):
-        return self.get_bool_attr(CN('text:protected'))
+        return self.get_bool_attr(CN("text:protected"))
+
     @protected.setter
     def protected(self, value):
-        self.set_bool_attr(CN('text:protected'), value)
+        self.set_bool_attr(CN("text:protected"), value)
         if self.protected:
-            self.set_attr(CN('text:protection-key'), random_protection_key())
+            self.set_attr(CN("text:protection-key"), random_protection_key())

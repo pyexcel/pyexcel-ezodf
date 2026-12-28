@@ -1,14 +1,16 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: abstract page container
 # Created: 12.02.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .compatibility import tostr, is_string
 from . import wrapcache
+
 
 class AbstractPageContainer(object):
     def __init__(self, xmlbody, childtag, nametag):
@@ -31,17 +33,17 @@ class AbstractPageContainer(object):
         elif is_string(key):
             return self._child_by_name(key)
         else:
-            raise TypeError('key has invalid type.')
+            raise TypeError("key has invalid type.")
 
     def __setitem__(self, key, child):
         if not self._is_valid_child(child):
-            raise TypeError('child has to be a Table or Page object.')
+            raise TypeError("child has to be a Table or Page object.")
         if isinstance(key, int):
             oldchild = self._child_by_index(key)
         elif is_string(key):
             oldchild = self._child_by_name(key)
         else:
-            raise TypeError('key has invalid type.')
+            raise TypeError("key has invalid type.")
         self.xmlnode.replace(oldchild.xmlnode, child.xmlnode)
 
     def __delitem__(self, key):
@@ -50,7 +52,7 @@ class AbstractPageContainer(object):
         elif is_string(key):
             oldchild = self._child_by_name(key)
         else:
-            raise TypeError('key has invalid type.')
+            raise TypeError("key has invalid type.")
         self.xmlnode.remove(oldchild.xmlnode)
 
     def __iadd__(self, other):
@@ -59,7 +61,7 @@ class AbstractPageContainer(object):
 
     def _is_valid_child(self, child):
         try:
-            return  child.TAG == self._childtag
+            return child.TAG == self._childtag
         except AttributeError:
             return False
 
@@ -78,7 +80,7 @@ class AbstractPageContainer(object):
             self.xmlnode.append(child.xmlnode)
             return child
         else:
-            raise TypeError('Unable to append: %s' % tostr(child))
+            raise TypeError("Unable to append: %s" % tostr(child))
 
     def names(self):
         return (child.get(self._nametag) for child in self._xmlchildren())

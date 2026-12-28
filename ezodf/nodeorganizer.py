@@ -1,21 +1,23 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: node organizer
 # Created: 31.01.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 
 class PreludeEpilogueOrganizer(object):
-    """ Reorganizes children order of an XMLNode.
+    """Reorganizes children order of an XMLNode.
 
     Moves prelude-tags in front of the node and epilogue-tags to the end of the
     node. Prelude-tags and epilogue-tags are grouped together in the order of
     the constructor parameter 'prelude_tags' and 'epilogue-tags' but document
     order is preserved as possible.
     """
+
     def __init__(self, prelude_tags=[], epilogue_tags=[]):
         self.prelude_tags = prelude_tags
         self.epilogue_tags = epilogue_tags
@@ -40,7 +42,9 @@ class PreludeEpilogueOrganizer(object):
         extracted_nodes = []
         for tag in tags:
             extracted_nodes.extend(xmlnode.findall(tag))
-        PreludeEpilogueOrganizer._remove_children_from_node(xmlnode, extracted_nodes)
+        PreludeEpilogueOrganizer._remove_children_from_node(
+            xmlnode, extracted_nodes
+        )
         return extracted_nodes
 
     @staticmethod
@@ -52,18 +56,18 @@ class PreludeEpilogueOrganizer(object):
 class PreludeTagBlock(object):
     def __init__(self, xmlnode, tags):
         if xmlnode is None:
-            raise ValueError('xmlnode is None')
+            raise ValueError("xmlnode is None")
         self.xmlnode = xmlnode
         self.tags = tuple(tags)
         if len(self.tags) == 0:
-            raise ValueError('no block-tags specified.')
+            raise ValueError("no block-tags specified.")
         if len(self.tags) != len(set(self.tags)):
-            raise ValueError('duplicate tags are not allowed.')
+            raise ValueError("duplicate tags are not allowed.")
 
     def __len__(self):
         return self._count_tags_in_block()
 
-    def  _get_children(self):
+    def _get_children(self):
         return self.xmlnode.getchildren()
 
     def _iter_children(self):
@@ -80,9 +84,9 @@ class PreludeTagBlock(object):
                 counter += 1
             else:
                 try:
-                    tags = tags[tags.index(child.tag):]
+                    tags = tags[tags.index(child.tag) :]
                     counter += 1
-                except ValueError: # not in list
+                except ValueError:  # not in list
                     break
         return counter
 

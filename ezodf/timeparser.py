@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: timeparser
 # Created: 29.01.2011
 # Copyright (C) , Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 import re
@@ -14,8 +15,11 @@ from .compatibility import tostr, is_string
 DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S"
 DATE_FORMAT = "%Y-%m-%d"
 
+
 class TimeParser(object):
-    duration_matcher = re.compile("^P(\d+Y)?(\d+M)?(\d+D)?(?:T(\d+H)?(\d+M)?(\d+(?:,\d+)?S)?)?$")
+    duration_matcher = re.compile(
+        "^P(\d+Y)?(\d+M)?(\d+D)?(?:T(\d+H)?(\d+M)?(\d+(?:,\d+)?S)?)?$"
+    )
 
     def __init__(self, time):
         if is_string(time):
@@ -37,10 +41,10 @@ class TimeParser(object):
 
     @staticmethod
     def parse(timestr):
-        if timestr.startswith('P'):
+        if timestr.startswith("P"):
             value = TimeParser.duration_parser(timestr)
         else:
-            if 'T' in timestr:
+            if "T" in timestr:
                 value = datetime.strptime(timestr, DATETIME_FORMAT)
             else:
                 value = datetime.strptime(timestr, DATE_FORMAT).date()
@@ -63,7 +67,7 @@ class TimeParser(object):
         def clean(timepart):
             result = 0
             if timepart:
-                timepart = timepart[:-1].replace(',', '.')
+                timepart = timepart[:-1].replace(",", ".")
                 result = float(timepart)
             return result
 
@@ -73,8 +77,10 @@ class TimeParser(object):
             years, months, days, hours, minutes, seconds = timeparts
             days = years * 365 + months * 30 + days
         else:
-            raise ValueError('not a valid duration: %s' % duration)
-        return timedelta(days=days, hours=hours, minutes=minutes, seconds=seconds)
+            raise ValueError("not a valid duration: %s" % duration)
+        return timedelta(
+            days=days, hours=hours, minutes=minutes, seconds=seconds
+        )
 
     @staticmethod
     def duration_to_string(duration):
@@ -94,4 +100,4 @@ class TimeParser(object):
         else:
             timeparts.append("S")
 
-        return ''.join(timeparts)
+        return "".join(timeparts)

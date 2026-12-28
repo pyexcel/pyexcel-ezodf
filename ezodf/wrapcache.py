@@ -1,13 +1,15 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: cache module
 # Created: 29.01.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .xmlns import wrap as uncached_wrap
+
 
 class _WrapCache(object):
     # Should only used for big expensive objects like tables.
@@ -30,6 +32,7 @@ class _WrapCache(object):
 
     def clear(self):
         self._cache.clear()
+
 
 _wrapcache = _WrapCache()
 wrap = _wrapcache.wrap

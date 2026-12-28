@@ -1,39 +1,45 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: const.py
 # Created: 28.12.2010
 # Copyright (C) 2010, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 import sys
 
 VERSION = "0.1.0"
-GENERATOR = "http://pypi.python.org/pypi/ezodf/%s$Python%s" % (VERSION, sys.version)
+GENERATOR = "http://pypi.python.org/pypi/ezodf/%s$Python%s" % (
+    VERSION,
+    sys.version,
+)
 
 MIMETYPES = {
-    'odt': "application/vnd.oasis.opendocument.text",
-    'ott': "application/vnd.oasis.opendocument.text-template",
-    'odg': "application/vnd.oasis.opendocument.graphics",
-    'otg': "application/vnd.oasis.opendocument.graphics-template",
-    'odp': "application/vnd.oasis.opendocument.presentation",
-    'otp': "application/vnd.oasis.opendocument.presentation-template",
-    'ods': "application/vnd.oasis.opendocument.spreadsheet",
-    'ots': "application/vnd.oasis.opendocument.spreadsheet-template",
-    'odc': "application/vnd.oasis.opendocument.chart",
-    'otc': "application/vnd.oasis.opendocument.chart-template",
-    'odi': "application/vnd.oasis.opendocument.image",
-    'oti': "application/vnd.oasis.opendocument.image-template",
-    'odf': "application/vnd.oasis.opendocument.formula",
-    'otf': "application/vnd.oasis.opendocument.formula-template",
-    'odm': "application/vnd.oasis.opendocument.text-master",
-    'oth': "application/vnd.oasis.opendocument.text-web",
-    'fodt': "application/xml",
-    'fods': "application/xml"
+    "odt": "application/vnd.oasis.opendocument.text",
+    "ott": "application/vnd.oasis.opendocument.text-template",
+    "odg": "application/vnd.oasis.opendocument.graphics",
+    "otg": "application/vnd.oasis.opendocument.graphics-template",
+    "odp": "application/vnd.oasis.opendocument.presentation",
+    "otp": "application/vnd.oasis.opendocument.presentation-template",
+    "ods": "application/vnd.oasis.opendocument.spreadsheet",
+    "ots": "application/vnd.oasis.opendocument.spreadsheet-template",
+    "odc": "application/vnd.oasis.opendocument.chart",
+    "otc": "application/vnd.oasis.opendocument.chart-template",
+    "odi": "application/vnd.oasis.opendocument.image",
+    "oti": "application/vnd.oasis.opendocument.image-template",
+    "odf": "application/vnd.oasis.opendocument.formula",
+    "otf": "application/vnd.oasis.opendocument.formula-template",
+    "odm": "application/vnd.oasis.opendocument.text-master",
+    "oth": "application/vnd.oasis.opendocument.text-web",
+    "fodt": "application/xml",
+    "fods": "application/xml",
 }
 
-FILE_EXT_FOR_MIMETYPE = dict([(mimetype, ext) for ext, mimetype in MIMETYPES.items()])
+FILE_EXT_FOR_MIMETYPE = dict(
+    [(mimetype, ext) for ext, mimetype in MIMETYPES.items()]
+)
 
 ANIM_NS = "urn:oasis:names:tc:opendocument:xmlns:animation:1.0"
 DB_NS = "urn:oasis:names:tc:opendocument:xmlns:database:1.0"
@@ -79,99 +85,99 @@ XSD_NS = "http://www.w3.org/2001/XMLSchema"
 XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
 
 META_NSMAP = {
-    'office': OFFICE_NS,
-    'xlink': XLINKS_NS,
-    'dc': DC_NS,
-    'meta': META_NS,
-    'ooo': OOO_NS,
-    'grddl': GRDDL_NS,
+    "office": OFFICE_NS,
+    "xlink": XLINKS_NS,
+    "dc": DC_NS,
+    "meta": META_NS,
+    "ooo": OOO_NS,
+    "grddl": GRDDL_NS,
 }
 
 MANIFEST_NSMAP = {
-    'manifest': MANIFEST_NS,
+    "manifest": MANIFEST_NS,
 }
 
 STYLES_NSMAP = {
-    'style': STYLE_NS,
-    'text': TEXT_NS,
-    'table': TABLE_NS,
-    'draw': DRAW_NS,
-    'fo': FO_NS,
-    'xlink': XLINKS_NS,
-    'dc': DC_NS,
-    'meta': META_NS,
-    'number': NUMBERS_NS,
-    'svg': SVG_NS,
-    'chart': CHART_NS,
-    'dr3d': DR3D_NS,
-    'math': MATH_NS,
-    'form': FORM_NS,
-    'script': SCRIPT_NS,
-    'ooo': OOO_NS,
-    'ooow': OOOW_NS,
-    'oooc': OOOC_NS,
-    'office': OFFICE_NS,
-    'dom': DOM_NS,
-    'rpt': RPT_NS,
-    'of': OF_NS,
-    'xhtml': XHTML_NS,
-    'grddl': GRDDL_NS,
-    'tableooo': TABLEOOO_NS,
-    'css3t': CSS3T_NS,
+    "style": STYLE_NS,
+    "text": TEXT_NS,
+    "table": TABLE_NS,
+    "draw": DRAW_NS,
+    "fo": FO_NS,
+    "xlink": XLINKS_NS,
+    "dc": DC_NS,
+    "meta": META_NS,
+    "number": NUMBERS_NS,
+    "svg": SVG_NS,
+    "chart": CHART_NS,
+    "dr3d": DR3D_NS,
+    "math": MATH_NS,
+    "form": FORM_NS,
+    "script": SCRIPT_NS,
+    "ooo": OOO_NS,
+    "ooow": OOOW_NS,
+    "oooc": OOOC_NS,
+    "office": OFFICE_NS,
+    "dom": DOM_NS,
+    "rpt": RPT_NS,
+    "of": OF_NS,
+    "xhtml": XHTML_NS,
+    "grddl": GRDDL_NS,
+    "tableooo": TABLEOOO_NS,
+    "css3t": CSS3T_NS,
 }
 
 SETTINGS_NSMAP = {
-    'office': OFFICE_NS,
-    'xlink': XLINKS_NS,
-    'config': CONFIG_NS,
-    'ooo': OOO_NS,
+    "office": OFFICE_NS,
+    "xlink": XLINKS_NS,
+    "config": CONFIG_NS,
+    "ooo": OOO_NS,
 }
 
 TEXT_NSMAP = {
-    'office': OFFICE_NS,
-    'style': STYLE_NS,
-    'text': TEXT_NS,
-    'table': TABLE_NS,
-    'draw': DRAW_NS,
-    'fo': FO_NS,
-    'xlink': XLINKS_NS,
-    'dc': DC_NS,
-    'meta': META_NS,
-    'number': NUMBERS_NS,
-    'presentation': PRESENTATION_NS,
-    'svg': SVG_NS,
-    'chart': CHART_NS,
-    'dr3d': DR3D_NS,
-    'math': MATH_NS,
-    'form': FORM_NS,
-    'script': SCRIPT_NS,
-    'ooo': OOO_NS,
-    'ooow': OOOW_NS,
-    'oooc': OOOC_NS,
-    'dom': DOM_NS,
-    'xforms': XFORMS_NS,
-    'xsd': XSD_NS,
-    'xsi': XSI_NS,
-    'rpt': RPT_NS,
-    'of': OF_NS,
-    'xhtml': XHTML_NS,
-    'grddl': GRDDL_NS,
-    'field': FIELD_NS,
-    'formx': FORMX_NS,
-    'tableooo': TABLEOOO_NS,
-    'css3t': CSS3T_NS,
+    "office": OFFICE_NS,
+    "style": STYLE_NS,
+    "text": TEXT_NS,
+    "table": TABLE_NS,
+    "draw": DRAW_NS,
+    "fo": FO_NS,
+    "xlink": XLINKS_NS,
+    "dc": DC_NS,
+    "meta": META_NS,
+    "number": NUMBERS_NS,
+    "presentation": PRESENTATION_NS,
+    "svg": SVG_NS,
+    "chart": CHART_NS,
+    "dr3d": DR3D_NS,
+    "math": MATH_NS,
+    "form": FORM_NS,
+    "script": SCRIPT_NS,
+    "ooo": OOO_NS,
+    "ooow": OOOW_NS,
+    "oooc": OOOC_NS,
+    "dom": DOM_NS,
+    "xforms": XFORMS_NS,
+    "xsd": XSD_NS,
+    "xsi": XSI_NS,
+    "rpt": RPT_NS,
+    "of": OF_NS,
+    "xhtml": XHTML_NS,
+    "grddl": GRDDL_NS,
+    "field": FIELD_NS,
+    "formx": FORMX_NS,
+    "tableooo": TABLEOOO_NS,
+    "css3t": CSS3T_NS,
 }
 
 SPREADSHEET_NSMAP = {
-    'presentation': PRESENTATION_NS,
+    "presentation": PRESENTATION_NS,
 }
 SPREADSHEET_NSMAP.update(TEXT_NSMAP)
 
 PRESENTATION_NSMAP = {
-    'smil': SMIL_NS,
-    'anim': ANIM_NS,
-    'officeooo': OFFICEOOO_NS,
-    'drawooo': DRAWOOO_NS,
+    "smil": SMIL_NS,
+    "anim": ANIM_NS,
+    "officeooo": OFFICEOOO_NS,
+    "drawooo": DRAWOOO_NS,
 }
 PRESENTATION_NSMAP.update(SPREADSHEET_NSMAP)
 
@@ -188,30 +194,30 @@ ALL_NSMAP.update(PRESENTATION_NSMAP)
 ALL_NSMAP.update(GRAPHICS_NSMAP)
 
 MIMETYPE_NSMAP = {
-    "application/vnd.oasis.opendocument.text" : TEXT_NSMAP,
-    "application/vnd.oasis.opendocument.text-template" : TEXT_NSMAP,
-    "application/vnd.oasis.opendocument.graphics" : GRAPHICS_NSMAP,
-    "application/vnd.oasis.opendocument.graphics-template" : GRAPHICS_NSMAP,
-    "application/vnd.oasis.opendocument.presentation" : PRESENTATION_NSMAP,
-    "application/vnd.oasis.opendocument.presentation-template" : PRESENTATION_NSMAP,
+    "application/vnd.oasis.opendocument.text": TEXT_NSMAP,
+    "application/vnd.oasis.opendocument.text-template": TEXT_NSMAP,
+    "application/vnd.oasis.opendocument.graphics": GRAPHICS_NSMAP,
+    "application/vnd.oasis.opendocument.graphics-template": GRAPHICS_NSMAP,
+    "application/vnd.oasis.opendocument.presentation": PRESENTATION_NSMAP,
+    "application/vnd.oasis.opendocument.presentation-template": PRESENTATION_NSMAP,
     "application/vnd.oasis.opendocument.spreadsheet": SPREADSHEET_NSMAP,
     "application/vnd.oasis.opendocument.spreadsheet-template": SPREADSHEET_NSMAP,
-    "application/vnd.oasis.opendocument.chart" : GRAPHICS_NSMAP,
-    "application/vnd.oasis.opendocument.image" : GRAPHICS_NSMAP,
-    "application/vnd.oasis.opendocument.formula" : GRAPHICS_NSMAP,
+    "application/vnd.oasis.opendocument.chart": GRAPHICS_NSMAP,
+    "application/vnd.oasis.opendocument.image": GRAPHICS_NSMAP,
+    "application/vnd.oasis.opendocument.formula": GRAPHICS_NSMAP,
 }
 
 MIMETYPE_BODYTAG_MAP = {
-    "application/vnd.oasis.opendocument.text" : "office:text",
-    "application/vnd.oasis.opendocument.text-template" : "office:text",
-    "application/vnd.oasis.opendocument.graphics" : "office:drawing",
-    "application/vnd.oasis.opendocument.graphics-template" : "office:drawing",
-    "application/vnd.oasis.opendocument.presentation" : "office:presentation",
-    "application/vnd.oasis.opendocument.presentation-template" : "office:presentation",
+    "application/vnd.oasis.opendocument.text": "office:text",
+    "application/vnd.oasis.opendocument.text-template": "office:text",
+    "application/vnd.oasis.opendocument.graphics": "office:drawing",
+    "application/vnd.oasis.opendocument.graphics-template": "office:drawing",
+    "application/vnd.oasis.opendocument.presentation": "office:presentation",
+    "application/vnd.oasis.opendocument.presentation-template": "office:presentation",
     "application/vnd.oasis.opendocument.spreadsheet": "office:spreadsheet",
     "application/vnd.oasis.opendocument.spreadsheet-template": "office:spreadsheet",
-    "application/vnd.oasis.opendocument.chart" : "office:chart",
-    "application/vnd.oasis.opendocument.image" : "office:image",
+    "application/vnd.oasis.opendocument.chart": "office:chart",
+    "application/vnd.oasis.opendocument.image": "office:image",
 }
 
 DEFAULT_TABLE_EXPAND_STRATEGY = "all_less_maxcount"

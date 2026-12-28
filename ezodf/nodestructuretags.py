@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: table const
 # Created: 01.02.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .xmlns import CN
@@ -84,7 +85,7 @@ TEXT_CONTENT_ELEMENTS = [
     CN("text:bibliography"),
 ]
 
-#<office:text>
+# <office:text>
 TEXT_PRELUDE = OFFICE_FORMS + TABLE_TRACKED_CHANGES + TEXT_DECL + TABLE_DECL
 TEXT_CONTENT_STREAM = TEXT_CONTENT_ELEMENTS + SHAPE + CHANGE_MARKS
 TEXT_CONTENT_PAGED = PAGE_SEQUENCE
@@ -94,7 +95,7 @@ TABLE_COLUMNS = [
     CN("table:table-column-group"),
     CN("table:table-columns"),
     CN("table:table-column"),
-    CN("table:table-header-columns")
+    CN("table:table-header-columns"),
 ]
 
 TABLE_ROWS = [
@@ -102,7 +103,7 @@ TABLE_ROWS = [
     CN("table:table-rows"),
     CN("table:table-row"),
     CN("table:table-header-rows"),
-    CN("text:soft-page-break")
+    CN("text:soft-page-break"),
 ]
 
 # <table:table>
@@ -111,11 +112,14 @@ TABLE_PRELUDE = [
     CN("office:dde-source"),
     CN("table:scenario"),
     CN("office:forms"),
-    CN("table:shapes")]
+    CN("table:shapes"),
+]
 TABLE_CONTENT = TABLE_COLUMNS + TABLE_ROWS
 
 
 # <office:spreadsheet>
 SPREADSHEET_PRELUDE = TABLE_TRACKED_CHANGES + TEXT_DECL + TABLE_DECL
-SPREADSHEET_CONTENT = [CN("table:table"),]
+SPREADSHEET_CONTENT = [
+    CN("table:table"),
+]
 SPREADSHEET_EPILOGUE = TABLE_FUNCTIONS

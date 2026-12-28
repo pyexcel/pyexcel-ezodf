@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: filemanager module
 # Created: 31.12.2010
 # Copyright (C) 2010, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 import os
@@ -17,11 +18,11 @@ from .manifest import Manifest
 from .compatibility import tobytes, bytes2unicode, is_bytes, is_zipfile
 from .compatibility import is_stream, StringIO
 
-FNCHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+FNCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 
 
 class FileObject(object):
-    __slots__ = ['element', 'media_type', 'zipinfo']
+    __slots__ = ["element", "media_type", "zipinfo"]
 
     def __init__(self, name, element, media_type=""):
         self.element = element
@@ -31,8 +32,8 @@ class FileObject(object):
         self.zipinfo.compress_type = zipfile.ZIP_DEFLATED
 
     def tobytes(self):
-        if hasattr(self.element, 'tobytes'):
-            if self.media_type == 'text/xml':
+        if hasattr(self.element, "tobytes"):
+            if self.media_type == "text/xml":
                 return self.element.tobytes(xml_declaration=True)
             else:
                 return self.element.tobytes()
@@ -48,8 +49,8 @@ class FileManager(object):
     def __init__(self, zipname=None):
         self.directory = dict()
         self.zipname = zipname
-        self.manifest = Manifest(self.get_bytes('META-INF/manifest.xml'))
-        self.register('META-INF/manifest.xml', self.manifest, 'text/xml')
+        self.manifest = Manifest(self.get_bytes("META-INF/manifest.xml"))
+        self.register("META-INF/manifest.xml", self.manifest, "text/xml")
 
     def has_zip(self):
         if self.zipname is not None:
@@ -57,15 +58,17 @@ class FileManager(object):
         return False
 
     def _open_bytestream(self):
-        return open(self.zipname, 'rb')
+        return open(self.zipname, "rb")
 
     def tmpfilename(self, basefile=None):
         def randomname(count):
-            return ''.join(random.sample(FNCHARS, count))
+            return "".join(random.sample(FNCHARS, count))
 
         folder = "" if basefile is None else os.path.dirname(basefile)
         while True:
-            filename = os.path.abspath(os.path.join(folder, randomname(8)+'.tmp'))
+            filename = os.path.abspath(
+                os.path.join(folder, randomname(8) + ".tmp")
+            )
             if not os.path.exists(filename):
                 return filename
 
@@ -86,7 +89,7 @@ class FileManager(object):
             tmpfilename = filename
         else:
             tmpfilename = self.tmpfilename(filename)
-        zippo = zipfile.ZipFile(tmpfilename, 'w', zipfile.ZIP_DEFLATED)
+        zippo = zipfile.ZipFile(tmpfilename, "w", zipfile.ZIP_DEFLATED)
         self._tozip(zippo)
         zippo.close()
 
@@ -97,7 +100,7 @@ class FileManager(object):
         if os.path.exists(filename):
             if backup:
                 # existing document becomes the backup file
-                bakfilename = filename+'.bak'
+                bakfilename = filename + ".bak"
                 # remove existing backupfile
                 if os.path.exists(bakfilename):
                     os.remove(bakfilename)
@@ -111,11 +114,11 @@ class FileManager(object):
         self.zipname = filename
 
     def get_bytes(self, filename):
-        """ Returns a byte stream or None. """
+        """Returns a byte stream or None."""
         filecontent = None
         if self.has_zip():
             bytestream = self._open_bytestream()
-            zipfile_ = zipfile.ZipFile(bytestream, 'r')
+            zipfile_ = zipfile.ZipFile(bytestream, "r")
             try:
                 filecontent = zipfile_.read(filename)
             except KeyError:
@@ -125,7 +128,7 @@ class FileManager(object):
         return filecontent
 
     def get_text(self, filename, default=None):
-        """ Retuns a str or 'default'. """
+        """Retuns a str or 'default'."""
         filecontent = self.get_bytes(filename)
         if filecontent is not None:
             return bytes2unicode(filecontent)
@@ -141,7 +144,7 @@ class FileManager(object):
 
     def _tozip(self, zippo):
         # mimetype file should be the first & uncompressed file in zipfile
-        mimetype = self.directory.pop('mimetype')
+        mimetype = self.directory.pop("mimetype")
         mimetype.zipinfo.compress_type = zipfile.ZIP_STORED
         zippo.writestr(mimetype.zipinfo, mimetype.tobytes())
         processed = [mimetype.filename]
@@ -151,18 +154,17 @@ class FileManager(object):
             processed.append(file.filename)
 
         # push mimetype back to directory
-        self.directory['mimetype'] = mimetype
+        self.directory["mimetype"] = mimetype
         self._copy_zip_to(zippo, processed)
 
     def _copy_zip_to(self, newzip, ignore=[]):
-        """ Copy all files like pictures and settings except the files in 'ignore'.
-        """
+        """Copy all files like pictures and settings except the files in 'ignore'."""
         if not self.has_zip():
-            return # nothing to copy
+            return  # nothing to copy
         try:
             bytestream = self._open_bytestream()
         except IOError:
-            return # nothing to copy
+            return  # nothing to copy
 
         origzip = zipfile.ZipFile(bytestream)
         try:
@@ -179,7 +181,7 @@ class FileManager(object):
 
     def tobytes(self):
         iobuffer = StringIO()
-        zippo = zipfile.ZipFile(iobuffer, 'w', zipfile.ZIP_DEFLATED)
+        zippo = zipfile.ZipFile(iobuffer, "w", zipfile.ZIP_DEFLATED)
         self._tozip(zippo)
         zippo.close()
         buffer = iobuffer.getvalue()
@@ -188,16 +190,24 @@ class FileManager(object):
 
 
 def check_zipfile_for_oasis_validity(filename, mimetype):
-    """ Checks the zipfile structure and least necessary content, but not the
+    """Checks the zipfile structure and least necessary content, but not the
     XML validity of the document.
     """
+
     def check_manifest(stream):
         xmltree = etree.XML(stream)
-        directory = dict([ (e.get(CN('manifest:full-path')), e) for e in xmltree.findall(CN('manifest:file-entry')) ])
-        for name in ('content.xml', 'meta.xml', 'styles.xml', '/'):
+        directory = dict(
+            [
+                (e.get(CN("manifest:full-path")), e)
+                for e in xmltree.findall(CN("manifest:file-entry"))
+            ]
+        )
+        for name in ("content.xml", "meta.xml", "styles.xml", "/"):
             if name not in directory:
                 return False
-        if bytes2unicode(mimetype) != directory['/'].get(CN('manifest:media-type')):
+        if bytes2unicode(mimetype) != directory["/"].get(
+            CN("manifest:media-type")
+        ):
             return False
         return True
 
@@ -209,14 +219,14 @@ def check_zipfile_for_oasis_validity(filename, mimetype):
     # see also OASIS OpenDocument Specs. Chapter 17.4
     # LibreOffice ignore this requirement and opens all documents with
     # valid content (META-INF/manifest.xml, content.xml).
-    with open(filename, 'rb') as f:
+    with open(filename, "rb") as f:
         buffer = f.read(38 + len(mimetype))
-    if buffer[30:] != b'mimetype'+mimetype:
+    if buffer[30:] != b"mimetype" + mimetype:
         return False
     zf = zipfile.ZipFile(filename)
     names = zf.namelist()
-    if 'META-INF/manifest.xml' in names:
-        manifest = zf.read('META-INF/manifest.xml')
+    if "META-INF/manifest.xml" in names:
+        manifest = zf.read("META-INF/manifest.xml")
     else:
         manifest = None
     zf.close()
@@ -224,7 +234,7 @@ def check_zipfile_for_oasis_validity(filename, mimetype):
     if manifest is None:
         return False
     # meta.xml and styles.xml are not required, but I think they should
-    for filename in ['content.xml', 'meta.xml', 'styles.xml', 'mimetype']:
+    for filename in ["content.xml", "meta.xml", "styles.xml", "mimetype"]:
         if filename not in names:
             return False
     result = check_manifest(manifest)

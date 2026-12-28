@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: compatibility layer
 # Created: 01.01.12
 # Copyright (C) 2012, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 import sys, zipfile
@@ -13,7 +14,7 @@ PY3 = sys.version_info[0] > 2
 
 
 def is_stream(instance):
-    return hasattr(instance, 'read')
+    return hasattr(instance, "read")
 
 
 if PY3:
@@ -32,14 +33,14 @@ if PY3:
 
     def tobytes(element):
         if isinstance(element, str):
-            return element.encode('utf-8')
+            return element.encode("utf-8")
         elif isinstance(element, bytes):
             return element
         else:
-            raise TypeError('Unsupported type: %s' % type(element))
+            raise TypeError("Unsupported type: %s" % type(element))
 
     def bytes2unicode(bytes):
-        return str(bytes, 'utf-8')
+        return str(bytes, "utf-8")
 
 else:  # PY2
     # distiguish StringIO
@@ -61,14 +62,14 @@ else:  # PY2
 
     def tobytes(element):
         if isinstance(element, unicode):
-            return element.encode('utf-8')
+            return element.encode("utf-8")
         elif isinstance(element, str):
             return element
         else:
-            raise TypeError('Unsupported type: %s' % type(element))
+            raise TypeError("Unsupported type: %s" % type(element))
 
     def bytes2unicode(bytes):
-        return bytes.decode('utf-8')
+        return bytes.decode("utf-8")
 
     def is_zipfile(data):
         """zipfile.is_zipfile for PY26 compatibility"""
@@ -76,8 +77,9 @@ else:  # PY2
             return zipfile.is_zipfile(data)
         except TypeError:
             from tempfile import mkstemp
+
             _, tmp = mkstemp()
-            with open(tmp, 'w') as f:
+            with open(tmp, "w") as f:
                 f.write(data.getvalue())
                 f.flush()
                 return zipfile.is_zipfile(tmp)

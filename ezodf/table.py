@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: table objects
 # Created: 03.01.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 import copy
@@ -21,13 +22,14 @@ from .tablerowcontroller import TableRowController
 from .tablecolumncontroller import TableColumnController
 from .cellspancontroller import CellSpanController
 
+
 @register_class
 class Table(GenericWrapper):
-    TAG = CN('table:table')
-    style_name = StringProperty(CN('table:style-name'))
-    print_ = BooleanProperty(CN('table:print'))
+    TAG = CN("table:table")
+    style_name = StringProperty(CN("table:style-name"))
+    print_ = BooleanProperty(CN("table:print"))
 
-    def __init__(self, name='NEWTABLE', size=(10, 10), xmlnode=None):
+    def __init__(self, name="NEWTABLE", size=(10, 10), xmlnode=None):
         def init_attributes_by_xmlnode():
             self._cellmatrix = TableRowController(self.xmlnode)
             self._columns_info = TableColumnController(self.xmlnode)
@@ -58,32 +60,36 @@ class Table(GenericWrapper):
 
     @property
     def name(self):
-        return self.get_attr(CN('table:name'))
+        return self.get_attr(CN("table:name"))
+
     @name.setter
     def name(self, value):
-        return self.set_attr(CN('table:name'), self._normalize_sheet_name(value))
+        return self.set_attr(
+            CN("table:name"), self._normalize_sheet_name(value)
+        )
 
     @staticmethod
     def _normalize_sheet_name(name):
         for subst in "\t\r'\"":
-            name = name.replace(subst, ' ')
+            name = name.replace(subst, " ")
         return name.strip()
 
     @property
     def protected(self):
-        return self.get_bool_attr(CN('table:protected'))
+        return self.get_bool_attr(CN("table:protected"))
+
     @protected.setter
     def protected(self, value):
-        self.set_bool_attr(CN('table:protected'), value)
+        self.set_bool_attr(CN("table:protected"), value)
         if self.protected:
-            self.set_attr(CN('table:protection-key'), random_protection_key())
+            self.set_attr(CN("table:protection-key"), random_protection_key())
 
     def nrows(self):
-        """ Count of table rows. """
+        """Count of table rows."""
         return self._cellmatrix.nrows()
 
     def ncols(self):
-        """ Count of table columns. """
+        """Count of table columns."""
         return self._cellmatrix.ncols()
 
     def reset(self, size=(10, 10)):
@@ -101,22 +107,22 @@ class Table(GenericWrapper):
     def copy(self, newname=None):
         newtable = Table(xmlnode=copy.deepcopy(self.xmlnode))
         if newname is None:
-            newname = 'CopyOf' + self.name
+            newname = "CopyOf" + self.name
         newtable.name = newname
         return newtable
 
     def get_cell(self, pos):
-        """ Get cell at position 'pos', where 'pos' is a tuple (row, column). """
+        """Get cell at position 'pos', where 'pos' is a tuple (row, column)."""
         return wrap(self._cellmatrix.get_cell(pos))
 
     def set_cell(self, pos, cell):
-        """ Set cell at position 'pos', where 'pos' is a tuple (row, column). """
-        if not hasattr(cell, 'kind') or cell.kind != 'Cell':
+        """Set cell at position 'pos', where 'pos' is a tuple (row, column)."""
+        if not hasattr(cell, "kind") or cell.kind != "Cell":
             raise TypeError("invalid type of 'cell'.")
         self._cellmatrix.set_cell(pos, cell.xmlnode)
 
     def itercells(self):
-        """ Iterate over all cells, returns tuples (pos, cell). """
+        """Iterate over all cells, returns tuples (pos, cell)."""
         for irow, row in enumerate(self.rows()):
             for icol, cell in enumerate(row):
                 yield ((irow, icol), cell)
@@ -180,15 +186,19 @@ class Table(GenericWrapper):
     def remove_cell_span(self, pos):
         self._cell_span_controller.remove_span(get_cell_index(pos))
 
+
 @register_class
 class TableColumn(GenericWrapper, TableVisibilityMixin):
-    TAG = CN('table:table-column')
-    style_name = StringProperty(CN('table:style-name'))
-    default_cell_style_name = StringProperty(CN('table:default-cell-style-name'))
+    TAG = CN("table:table-column")
+    style_name = StringProperty(CN("table:style-name"))
+    default_cell_style_name = StringProperty(
+        CN("table:default-cell-style-name")
+    )
+
 
 @register_class
 class TableRow(TableColumn):
-    TAG = CN('table:table-row')
+    TAG = CN("table:table-row")
 
     def __init__(self, ncols=10, xmlnode=None):
         super(TableRow, self).__init__(xmlnode=xmlnode)
@@ -197,5 +207,4 @@ class TableRow(TableColumn):
 
     def _setup(self, ncols):
         for col in range(ncols):
-            self.xmlnode.append(etree.Element(CN('table:table-cell')))
-
+            self.xmlnode.append(etree.Element(CN("table:table-cell")))

@@ -1,11 +1,12 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: global config
 # Created: 06.06.2012
 # Copyright (C) 2012, Manfred Moitzi
 # License: MIT license
 
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .const import DEFAULT_MAXCOUNT, DEFAULT_TABLE_EXPAND_STRATEGY
@@ -33,15 +34,16 @@ class TableExpandStrategyConfig(object):
 
     def get_maxcols(self):
         return self._maxcount[1]
-    
+
+
 class Config(object):
-    """ The global configuration class/object.
-    """
+    """The global configuration class/object."""
+
     def __init__(self):
         self.table_expand_strategy = TableExpandStrategyConfig()
 
     def set_table_expand_strategy(self, strategy, maxcount=DEFAULT_MAXCOUNT):
-        """ Set the global Spreadsheet/Table expand strategy for repeated rows
+        """Set the global Spreadsheet/Table expand strategy for repeated rows
         and columns.
 
         :param str strategy: ``'all' | 'all_but_last' | 'all_less_maxcount'`` see :ref:`openods`
@@ -54,7 +56,7 @@ class Config(object):
         self.table_expand_strategy.set_strategy(strategy, maxcount)
 
     def reset_table_expand_strategy(self):
-        """ Reset the global Spreadsheet/Table expand strategy for repeated rows
+        """Reset the global Spreadsheet/Table expand strategy for repeated rows
         and columns. Set *strategy* to ``'all_less_maxcount'`` and *maxcount* to ``(32, 32)``.
 
         """

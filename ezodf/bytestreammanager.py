@@ -5,6 +5,7 @@
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 
@@ -24,7 +25,7 @@ class ByteStreamManager(FileManager):
         if is_stream(filename):
             filename.write(self.tobytes())
         else:
-            with open(filename, 'wb') as fp:
+            with open(filename, "wb") as fp:
                 fp.write(self.tobytes())
 
     def has_zip(self):

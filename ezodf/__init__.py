@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: Python Package for easy reading, writing and modifying of
 #          OpenDocumentFormat files.
 # Created: 27.12.2010
@@ -21,6 +21,7 @@
 from __future__ import unicode_literals, print_function, division
 
 from ._version import __version__
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .document import opendoc, newdoc
@@ -33,7 +34,11 @@ from .table import Table
 from .cells import Cell
 from .conf import config
 from .variables import SimpleVariables, SimpleVariable
-from .variables import SimpleVariableSet, SimpleVariableGet, SimpleVariableInput
+from .variables import (
+    SimpleVariableSet,
+    SimpleVariableGet,
+    SimpleVariableInput,
+)
 from .variables import UserFields, UserField
 from .variables import UserFieldSet, UserFieldGet
 
@@ -41,7 +46,7 @@ Sheet = Table
 
 
 def ezlist(items, header="", style_name=""):
-    """ Create a simple list.
+    """Create a simple list.
 
     :param iterable items: iterable which yields strings
     :param str header: prepending list header

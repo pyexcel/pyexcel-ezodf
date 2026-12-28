@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: table-row container
 # Created: 02.02.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .xmlns import CN, etree
@@ -13,10 +14,11 @@ from .tablenormalizer import normalize_table
 from .tableutils import get_table_rows, new_empty_cell, is_table
 from .conf import config
 
+
 class TableCellAccessor(object):
     def __init__(self, xmlnode):
         if not is_table(xmlnode):
-            raise ValueError('invalid xmlnode')
+            raise ValueError("invalid xmlnode")
         self.xmlnode = xmlnode
         expand = config.table_expand_strategy.get_strategy()
         maxcount = config.table_expand_strategy.get_maxcount()
@@ -60,6 +62,7 @@ class TableCellAccessor(object):
     def rows(self):
         return self._rows
 
+
 class TableRowController(TableCellAccessor):
     def __init__(self, xmlnode):
         super(TableRowController, self).__init__(xmlnode)
@@ -67,20 +70,20 @@ class TableRowController(TableCellAccessor):
     def reset(self, size):
         def validate_parameter(nrows, ncols):
             if nrows < 1:
-                raise ValueError('nrows has to be >= 1.')
+                raise ValueError("nrows has to be >= 1.")
             if ncols < 1:
-                raise ValueError('ncols has to be >= 1.')
+                raise ValueError("ncols has to be >= 1.")
 
         self._remove_existing_rows()
         nrows, ncols = size
         validate_parameter(nrows, ncols)
-        self.xmlnode.extend( (self._build_new_row(ncols) for _ in range(nrows)) )
+        self.xmlnode.extend((self._build_new_row(ncols) for _ in range(nrows)))
         self.update()
 
     @staticmethod
     def _build_new_row(ncols):
-        row = etree.Element(CN('table:table-row'))
-        row.extend( (new_empty_cell() for _ in range(ncols)) )
+        row = etree.Element(CN("table:table-row"))
+        row.extend((new_empty_cell() for _ in range(ncols)))
         return row
 
     def _remove_existing_rows(self):
@@ -100,7 +103,7 @@ class TableRowController(TableCellAccessor):
 
     def append_rows(self, count=1):
         if count < 1:
-            raise ValueError('count < 1')
+            raise ValueError("count < 1")
         for _ in range(count):
             newrow = self._build_new_row(self.ncols())
             last_row = self._rows[-1]
@@ -109,7 +112,7 @@ class TableRowController(TableCellAccessor):
 
     def insert_rows(self, index, count=1):
         if count < 1:
-            raise ValueError('count < 1')
+            raise ValueError("count < 1")
         for _ in range(count):
             newrow = self._build_new_row(self.ncols())
             insert_row = self._rows[index]
@@ -118,7 +121,7 @@ class TableRowController(TableCellAccessor):
 
     def delete_rows(self, index, count=1):
         if count < 1 or count >= self.nrows():
-            raise ValueError('invalid count')
+            raise ValueError("invalid count")
         if index < 0:
             index += self.nrows()
 
@@ -128,14 +131,14 @@ class TableRowController(TableCellAccessor):
 
     def append_columns(self, count=1):
         if count < 1:
-            raise ValueError('count < 1')
+            raise ValueError("count < 1")
         for row in self._rows:
             for _ in range(count):
                 row.append(new_empty_cell())
 
     def insert_columns(self, index, count=1):
         if count < 1:
-            raise ValueError('count < 1')
+            raise ValueError("count < 1")
         if index < 0:
             index += self.ncols()
 
@@ -145,7 +148,7 @@ class TableRowController(TableCellAccessor):
 
     def delete_columns(self, index, count=1):
         if count < 1 or count >= self.ncols():
-            raise ValueError('invalid count')
+            raise ValueError("invalid count")
         if index < 0:
             index += self.ncols()
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: observer pattern
 # Created: 22.01.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 try:
@@ -12,8 +13,9 @@ try:
 except ImportError:
     from weakrefset import WeakSet
 
+
 class Observer(object):
-    """ Simple implementation of the observer pattern for broadcasting messages
+    """Simple implementation of the observer pattern for broadcasting messages
     to objects.
 
     For every event the subscriber object need an event handler called 'on_event_handler'
@@ -51,7 +53,9 @@ class Observer(object):
     def subscribe(self, event, listener_object):
         event_handler_name = "on_%s_handler" % event
         if not hasattr(listener_object, event_handler_name):
-            raise AttributeError("Listener object has no '%s' event handler." % event)
+            raise AttributeError(
+                "Listener object has no '%s' event handler." % event
+            )
         try:
             event_listeners = self._listeners[event]
         except KeyError:
@@ -66,7 +70,7 @@ class Observer(object):
         event_listeners.remove(listener_object)
 
     def broadcast(self, event, msg=None, root=None):
-        """ Broadcast an 'event' and submit 'msg' to the listeners event handler.
+        """Broadcast an 'event' and submit 'msg' to the listeners event handler.
 
         If the 'event' should only reach objects of one document, use the 'root'
         parameter (get 'root' with the get_xmlroot() method) and only objects with
@@ -74,6 +78,7 @@ class Observer(object):
         """
 
         event_handler_name = "on_%s_handler" % event
+
         def get_event_handler(listener):
             return getattr(listener, event_handler_name)
 
@@ -112,6 +117,7 @@ class Observer(object):
             return len(self._listeners[event])
         except KeyError:
             return 0
+
 
 _global_observer = Observer()
 

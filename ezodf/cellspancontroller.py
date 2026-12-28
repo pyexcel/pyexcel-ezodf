@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: cell spanning controller
 # Created: 13.02.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .xmlns import wrap
@@ -39,8 +40,10 @@ class CellSpanController(object):
         nrows, ncols = size
         if nrows < 1 or ncols < 1:
             raise ValueError("invalid size parameter: %s" % tostr(size))
-        if start_row + nrows > self._row_controller.nrows() or \
-           start_column + ncols > self._row_controller.ncols():
+        if (
+            start_row + nrows > self._row_controller.nrows()
+            or start_column + ncols > self._row_controller.ncols()
+        ):
             raise ValueError("cell range exceeds table limits")
 
     def _has_cell_range_spanned_cells(self, pos, size):
@@ -66,7 +69,7 @@ class CellSpanController(object):
 
     def remove_span(self, pos):
         if not self.is_cell_spanning(pos):
-            return # should it raise an error?
+            return  # should it raise an error?
         size = self._get_cell(pos).span
         for cell_index in iter_cell_range(pos, size):
             self._uncover_cell(cell_index)

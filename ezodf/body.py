@@ -5,6 +5,7 @@
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
 from __future__ import unicode_literals, print_function, division
+
 __author__ = "mozman <mozman@gmx.at>"
 
 from .xmlns import register_class, CN, wrap, subelement
@@ -18,15 +19,17 @@ from .nodestructuretags import TEXT_EPILOGUE
 class GenericBody(GenericWrapper):
     def __init__(self, xmlnode=None):
         super(GenericBody, self).__init__(xmlnode=xmlnode)
-        self.variables = wrap(subelement(self.xmlnode,
-                                                CN("text:variable-decls")))
-        self.userfields = wrap(subelement(self.xmlnode,
-                                                CN("text:user-field-decls")))
+        self.variables = wrap(
+            subelement(self.xmlnode, CN("text:variable-decls"))
+        )
+        self.userfields = wrap(
+            subelement(self.xmlnode, CN("text:user-field-decls"))
+        )
 
 
 @register_class
 class TextBody(GenericBody):
-    TAG = CN('office:text')
+    TAG = CN("office:text")
 
     def __init__(self, xmlnode=None):
         super(TextBody, self).__init__(xmlnode=xmlnode)
@@ -39,7 +42,8 @@ class TextBody(GenericBody):
 
 @register_class
 class SpreadsheetBody(GenericBody):
-    TAG = CN('office:spreadsheet')
+    TAG = CN("office:spreadsheet")
+
     def __init__(self, xmlnode=None):
         super(SpreadsheetBody, self).__init__(xmlnode=xmlnode)
         self.sheets = Sheets(self.xmlnode)
@@ -47,7 +51,8 @@ class SpreadsheetBody(GenericBody):
 
 @register_class
 class DrawingBody(GenericBody):
-    TAG = CN('office:drawing')
+    TAG = CN("office:drawing")
+
     def __init__(self, xmlnode=None):
         super(DrawingBody, self).__init__(xmlnode=xmlnode)
         self.pages = Pages(self.xmlnode)
@@ -55,14 +60,14 @@ class DrawingBody(GenericBody):
 
 @register_class
 class PresentationBody(DrawingBody):
-    TAG = CN('office:presentation')
+    TAG = CN("office:presentation")
 
 
 @register_class
 class ChartBody(GenericBody):
-    TAG = CN('office:chart')
+    TAG = CN("office:chart")
 
 
 @register_class
 class ImageBody(GenericBody):
-    TAG = CN('office:image')
+    TAG = CN("office:image")
