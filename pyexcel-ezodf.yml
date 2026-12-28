@@ -5,6 +5,7 @@ maintainer: 'C. W.'
 maintainer_contact: 'wangc_2011@hotmail.com'
 name: "pyexcel-ezodf"
 nick_name: ezodf
+test_package: ezodf
 version: 0.3.4
 current_version: 0.3.4
 release: 0.3.4
