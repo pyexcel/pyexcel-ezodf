@@ -8,6 +8,7 @@ from __future__ import unicode_literals, print_function, division
 __author__ = "mozman <mozman@gmx.at>"
 
 import copy
+from uuid import uuid4
 
 from .compatibility import is_string
 from .xmlns import register_class, CN, wrap, etree
@@ -20,6 +21,86 @@ from .tableutils import address_to_index, get_cell_index
 from .tablerowcontroller import TableRowController
 from .tablecolumncontroller import TableColumnController
 from .cellspancontroller import CellSpanController
+
+_XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
+_FORM_ID = CN('form:id')
+_DRAW_ID = CN('draw:id')
+_CONTROL = CN('draw:control')
+_FORM_FOR = CN('form:for')
+_FORM = CN('form:form')
+_FORM_COLUMN = CN('form:column')
+# ODF 1.3 Part 3, section 19.276 lists the form controls that take an ID.
+_FORM_CONTROLS = frozenset(CN('form:' + name) for name in (
+    'button', 'checkbox', 'combobox', 'date', 'file', 'fixed-text',
+    'formatted-text', 'frame', 'generic-control', 'grid', 'hidden', 'image',
+    'image-frame', 'listbox', 'number', 'password', 'radio', 'text',
+    'textarea', 'time', 'value-range',
+))
+_SHAPE_REFERENCES = tuple(CN(name) for name in (
+    'draw:start-shape', 'draw:end-shape', 'draw:caption-id',
+))
+
+
+def _iter_form_controls(forms):
+    pending = list(forms.findall(_FORM))
+    while pending:
+        element = pending.pop()
+        if element.tag in _FORM_CONTROLS:
+            yield element
+        elif element.tag not in (_FORM, _FORM_COLUMN):
+            continue
+        pending.extend(element)
+
+
+def _rename_copied_controls(sheet):
+    forms = sheet.find(CN('office:forms'))
+    if forms is None:
+        return
+
+    # Copies may be detached or inserted into another document, so don't
+    # depend on a destination sheet name or a counter on the source sheet.
+    suffix = '-copy-' + uuid4().hex
+
+    def remap_id(element, attribute, identifiers):
+        old = element.get(attribute)
+        if old is not None:
+            identifiers[old] = old + suffix
+            element.set(attribute, identifiers[old])
+
+    # office:forms can also contain XForms models. Visit only actual ODF form
+    # controls, not the IDs of bindings, submissions, or embedded instance data.
+    controls = list(_iter_form_controls(forms))
+    control_ids = {}
+    for element in controls:
+        remap_id(element, _XML_ID, control_ids)
+        remap_id(element, _FORM_ID, control_ids)
+
+    if not control_ids:
+        return
+
+    for element in controls:
+        targets = element.get(_FORM_FOR)
+        if targets is not None:
+            targets = targets.split(',')
+            element.set(
+                _FORM_FOR, ','.join(control_ids.get(t, t) for t in targets),
+            )
+
+    shape_ids = {}
+    for element in sheet.iter(_CONTROL):
+        target = element.get(_CONTROL)
+        if target in control_ids:
+            element.set(_CONTROL, control_ids[target])
+            remap_id(element, _XML_ID, shape_ids)
+            remap_id(element, _DRAW_ID, shape_ids)
+
+    if shape_ids:
+        for element in sheet.iter():
+            for attribute in _SHAPE_REFERENCES:
+                target = element.get(attribute)
+                if target in shape_ids:
+                    element.set(attribute, shape_ids[target])
+
 
 @register_class
 class Table(GenericWrapper):
@@ -99,7 +180,9 @@ class Table(GenericWrapper):
         self.reset(size)
 
     def copy(self, newname=None):
-        newtable = Table(xmlnode=copy.deepcopy(self.xmlnode))
+        xmlnode = copy.deepcopy(self.xmlnode)
+        _rename_copied_controls(xmlnode)
+        newtable = Table(xmlnode=xmlnode)
         if newname is None:
             newname = 'CopyOf' + self.name
         newtable.name = newname
