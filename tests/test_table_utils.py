@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: test table utils
 # Created: 13.02.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
-from __future__ import unicode_literals, print_function, division
+from __future__ import division, print_function, unicode_literals
+
 __author__ = "mozman <mozman@gmx.at>"
 
 try:
@@ -14,38 +15,40 @@ except ImportError:
 
 from ezodf.tableutils import address_to_index, iter_cell_range
 
+
 class TestAddressToIndex(unittest.TestCase):
     def test_A1(self):
-        self.assertEqual(address_to_index('A1'), (0, 0))
+        self.assertEqual(address_to_index("A1"), (0, 0))
 
     def test_lowercase_a1(self):
-        self.assertEqual(address_to_index('a1'), (0, 0))
+        self.assertEqual(address_to_index("a1"), (0, 0))
 
     def test_A2(self):
-        self.assertEqual(address_to_index('A2'), (1, 0))
+        self.assertEqual(address_to_index("A2"), (1, 0))
 
     def test_C2(self):
-        self.assertEqual(address_to_index('C2'), (1, 2))
+        self.assertEqual(address_to_index("C2"), (1, 2))
 
     def test_AA100(self):
-        self.assertEqual(address_to_index('AA100'), (99, 26))
+        self.assertEqual(address_to_index("AA100"), (99, 26))
 
     def test_CCC100(self):
-        self.assertEqual(address_to_index('CCC100'), (99, 2108))
+        self.assertEqual(address_to_index("CCC100"), (99, 2108))
 
     def test_errors(self):
         with self.assertRaises(ValueError):
-            address_to_index('100')
+            address_to_index("100")
         with self.assertRaises(ValueError):
-            address_to_index('A')
+            address_to_index("A")
         with self.assertRaises(ValueError):
-            address_to_index('A1A')
+            address_to_index("A1A")
+
 
 class TestIterCellRange(unittest.TestCase):
     def test_range(self):
-        result = list(iter_cell_range((0,0), (2, 2)))
+        result = list(iter_cell_range((0, 0), (2, 2)))
         self.assertEqual(4, len(result))
-        self.assertListEqual([(0,0), (0,1), (1, 0), (1, 1)], result)
+        self.assertListEqual([(0, 0), (0, 1), (1, 0), (1, 1)], result)
 
     def test_size_error_negative_rows(self):
         with self.assertRaises(ValueError):
@@ -71,5 +74,6 @@ class TestIterCellRange(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(iter_cell_range((0, -1), (1, 1)))
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     unittest.main()

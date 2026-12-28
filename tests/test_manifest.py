@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: test manifest
 # Created: 27.12.2010
 # Copyright (C) 2010, Manfred Moitzi
 # License: MIT license
-from __future__ import unicode_literals, print_function, division
+from __future__ import division, print_function, unicode_literals
+
 __author__ = "mozman <mozman@gmx.at>"
 
 # Standard Library
@@ -41,44 +42,54 @@ testdata = b"""<?xml version="1.0" encoding="UTF-8"?>
 </manifest:manifest>
 """
 
+
 class TestManifest(unittest.TestCase):
     def test_new_manifest(self):
         manifest = Manifest()
         result = manifest.tobytes()
-        self.assertEqual(result, b'<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>')
+        self.assertEqual(
+            result,
+            b'<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>',
+        )
 
     def test_add_file(self):
         manifest = Manifest()
-        manifest.add('test.xml', 'text/xml', '1.1')
+        manifest.add("test.xml", "text/xml", "1.1")
         result = manifest.tobytes()
-        self.assertEqual(result,
-            b'<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0">'\
-                b'<manifest:file-entry '\
-                b'manifest:full-path="test.xml" '\
-                b'manifest:media-type="text/xml" '\
-                b'manifest:version="1.1"/>'\
-            b'</manifest:manifest>')
+        self.assertEqual(
+            result,
+            b'<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0">'
+            b"<manifest:file-entry "
+            b'manifest:full-path="test.xml" '
+            b'manifest:media-type="text/xml" '
+            b'manifest:version="1.1"/>'
+            b"</manifest:manifest>",
+        )
 
     def test_query_file(self):
-        XML = '{urn:oasis:names:tc:opendocument:xmlns:manifest:1.0}'
+        XML = "{urn:oasis:names:tc:opendocument:xmlns:manifest:1.0}"
         manifest = Manifest(testdata)
-        rootfile = manifest.find('/')
-        self.assertEqual('application/vnd.oasis.opendocument.text', rootfile.get(XML+'media-type'))
-        rdf = manifest.find('manifest.rdf')
-        self.assertEqual('application/rdf+xml', rdf.get(XML+'media-type'))
+        rootfile = manifest.find("/")
+        self.assertEqual(
+            "application/vnd.oasis.opendocument.text",
+            rootfile.get(XML + "media-type"),
+        )
+        rdf = manifest.find("manifest.rdf")
+        self.assertEqual("application/rdf+xml", rdf.get(XML + "media-type"))
 
     def test_query_file_not_found(self):
         manifest = Manifest(testdata)
-        result = manifest.find('unknown.exe')
+        result = manifest.find("unknown.exe")
         self.assertIsNone(result)
 
     def test_remove_file(self):
         manifest = Manifest(testdata)
-        result = manifest.find('/')
+        result = manifest.find("/")
         self.assertIsNotNone(result)
-        manifest.remove('/')
-        result = manifest.find('/')
+        manifest.remove("/")
+        result = manifest.find("/")
         self.assertIsNone(result)
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     unittest.main()

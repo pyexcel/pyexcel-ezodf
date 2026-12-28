@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: test table
 # Created: 20.01.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
-from __future__ import unicode_literals, print_function, division
+from __future__ import division, print_function, unicode_literals
+
 __author__ = "mozman <mozman@gmx.at>"
 
 # Standard Library
@@ -15,24 +16,27 @@ except ImportError:
 
 from itertools import chain
 
-# trusted or separately tested modules
-from ezodf.xmlns import CN, etree, wrap
-from ezodf.compatibility import is_string
-
 # objects to test
 from ezodf.cells import Cell
+from ezodf.compatibility import is_string
 from ezodf.table import Table
+
+# trusted or separately tested modules
+from ezodf.xmlns import CN, etree, wrap
 
 TESTTABLE = """
 <table:table xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" />
 """
+
+
 def tofloats(values):
     return [cell.value for cell in values]
+
 
 class TestTableAttributes(unittest.TestCase):
     def test_has_TAG(self):
         table = Table()
-        self.assertEqual(table.TAG, CN('table:table'))
+        self.assertEqual(table.TAG, CN("table:table"))
 
     def test_has_xmlnode(self):
         table = Table()
@@ -45,21 +49,23 @@ class TestTableAttributes(unittest.TestCase):
 
     def test_set_name(self):
         table = Table()
-        table.name = 'TABLE'
-        self.assertEqual(table.name, 'TABLE')
-        self.assertEqual(table.get_attr(CN('table:name')), 'TABLE', 'wrong tag name')
+        table.name = "TABLE"
+        self.assertEqual(table.name, "TABLE")
+        self.assertEqual(
+            table.get_attr(CN("table:name")), "TABLE", "wrong tag name"
+        )
 
     def test_name_with_cr_and_tabs(self):
-        table = Table('table\tname\r  ')
-        self.assertEqual(table.name, 'table name', "table name not normalized")
+        table = Table("table\tname\r  ")
+        self.assertEqual(table.name, "table name", "table name not normalized")
 
     def test_name_with_apostroph(self):
         table = Table('"table name"')
-        self.assertEqual(table.name, 'table name', "table name not normalized")
+        self.assertEqual(table.name, "table name", "table name not normalized")
 
     def test_name_with_apostroph2(self):
         table = Table("  table'name")
-        self.assertEqual(table.name, 'table name', "table name not normalized")
+        self.assertEqual(table.name, "table name", "table name not normalized")
 
     def test_get_style_name(self):
         table = Table()
@@ -67,9 +73,11 @@ class TestTableAttributes(unittest.TestCase):
 
     def test_set_style_name(self):
         table = Table()
-        table.style_name = 'STYLE'
-        self.assertEqual(table.style_name, 'STYLE')
-        self.assertEqual(table.get_attr(CN('table:style-name')), 'STYLE', 'wrong tag name')
+        table.style_name = "STYLE"
+        self.assertEqual(table.style_name, "STYLE")
+        self.assertEqual(
+            table.get_attr(CN("table:style-name")), "STYLE", "wrong tag name"
+        )
 
     def test_get_protected(self):
         table = Table()
@@ -79,17 +87,19 @@ class TestTableAttributes(unittest.TestCase):
         table = Table()
         table.protected = True
         self.assertTrue(table.protected)
-        self.assertEqual(table.get_attr(CN('table:protected')), 'true', 'wrong tag name')
+        self.assertEqual(
+            table.get_attr(CN("table:protected")), "true", "wrong tag name"
+        )
 
     def test_protection_key_not_set(self):
         table = Table()
-        key = table.get_attr(CN('table:protection-key'))
+        key = table.get_attr(CN("table:protection-key"))
         self.assertIsNone(key)
 
     def test_protection_key_is_set(self):
         table = Table()
         table.protected = True
-        key = table.get_attr(CN('table:protection-key'))
+        key = table.get_attr(CN("table:protection-key"))
         self.assertIsNotNone(key, "protection-key not set")
         self.assertGreater(len(key), 8, "protection-key is too short")
 
@@ -101,11 +111,18 @@ class TestTableAttributes(unittest.TestCase):
         table = Table()
         table.print_ = True
         self.assertTrue(table.print_)
-        self.assertEqual(table.get_attr(CN('table:print')), 'true', 'table:print should be true')
+        self.assertEqual(
+            table.get_attr(CN("table:print")),
+            "true",
+            "table:print should be true",
+        )
 
     def test_if_Table_class_is_registered(self):
         table = wrap(etree.XML(TESTTABLE))
-        self.assertEqual(table.TAG, CN('table:table'), 'Table class is not registered')
+        self.assertEqual(
+            table.TAG, CN("table:table"), "Table class is not registered"
+        )
+
 
 TABLE_5x3 = """
 <table:table xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0">
@@ -128,6 +145,7 @@ TABLE_REP_7x7 = """
 </table:table-rows>
 </table:table>
 """
+
 
 class TestTableMethods(unittest.TestCase):
     def test_nrows(self):
@@ -160,9 +178,9 @@ class TestTableMethods(unittest.TestCase):
 
     def test_clear_table(self):
         table = Table(name="TEST")
-        table[0,0].set_value("marker")
+        table[0, 0].set_value("marker")
         table.clear()
-        self.assertIsNone(table[0,0].value, "cell value should be None")
+        self.assertIsNone(table[0, 0].value, "cell value should be None")
 
     def test_setup_error(self):
         with self.assertRaises(ValueError):
@@ -171,18 +189,21 @@ class TestTableMethods(unittest.TestCase):
             Table(size=(0, 1))
 
     def test_copy_table_with_new_name(self):
-        table1 = Table(name='Test')
-        table1['A1'].set_value('marker')
+        table1 = Table(name="Test")
+        table1["A1"].set_value("marker")
 
-        table2 = table1.copy(newname='Copy of '+table1.name)
+        table2 = table1.copy(newname="Copy of " + table1.name)
 
-        self.assertEqual('Copy of Test', table2.name, "table2 has wrong name.")
-        self.assertEqual('marker', table2['A1'].value, "marker not found in table2")
+        self.assertEqual("Copy of Test", table2.name, "table2 has wrong name.")
+        self.assertEqual(
+            "marker", table2["A1"].value, "marker not found in table2"
+        )
 
     def test_copy_table_without_new_name(self):
-        table1 = Table(name='Test')
+        table1 = Table(name="Test")
         table2 = table1.copy()
-        self.assertEqual('CopyOfTest', table2.name, "table2 has wrong name.")
+        self.assertEqual("CopyOfTest", table2.name, "table2 has wrong name.")
+
 
 TABLE_COMP = """
 <table:table xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0">
@@ -197,6 +218,7 @@ TABLE_COMP = """
 </table:table>
 """
 
+
 class TestTableContent(unittest.TestCase):
     def setUp(self):
         self.table = Table(xmlnode=etree.XML(TABLE_COMP))
@@ -210,12 +232,12 @@ class TestTableContent(unittest.TestCase):
         for row in range(self.table.nrows()):
             for col in range(ncols):
                 cell = self.table[row, col]
-                cell.set_value(row*ncols + col, 'float')
+                cell.set_value(row * ncols + col, "float")
 
         for row in range(self.table.nrows()):
             for col in range(ncols):
                 cell = self.table[row, col]
-                self.assertEqual(row*ncols + col, int(cell.value))
+                self.assertEqual(row * ncols + col, int(cell.value))
 
 
 SQUAREMATRIX = """
@@ -261,18 +283,19 @@ SQUAREMATRIX = """
 </table:table>
 """
 
+
 class TestTableContentAccess(unittest.TestCase):
     def setUp(self):
         self.table = Table(xmlnode=etree.XML(SQUAREMATRIX))
 
     def test_metrics(self):
-        self.assertEqual(self.table.name, 'RowColAccess')
+        self.assertEqual(self.table.name, "RowColAccess")
         self.assertEqual(self.table.ncols(), 4)
         self.assertEqual(self.table.nrows(), 4)
 
     def test_row_neg_index(self):
         cell = self.table[-1, 0]
-        self.assertEqual(cell.value, 13.)
+        self.assertEqual(cell.value, 13.0)
 
     def test_col_index_error(self):
         with self.assertRaises(IndexError):
@@ -280,19 +303,19 @@ class TestTableContentAccess(unittest.TestCase):
 
     def test_access_cell_by_index(self):
         cell = self.table[0, 0]
-        self.assertEqual(cell.value, 1.)
+        self.assertEqual(cell.value, 1.0)
 
     def test_access_cell_by_reference(self):
-        cell = self.table['B1']
-        self.assertEqual(cell.value, 2.)
+        cell = self.table["B1"]
+        self.assertEqual(cell.value, 2.0)
 
     def test_setting_cell_by_index(self):
-        self.table[0, 0] = Cell('Textcell')
-        cell = self.table['A1']
+        self.table[0, 0] = Cell("Textcell")
+        cell = self.table["A1"]
         self.assertEqual(cell.plaintext(), "Textcell")
 
     def test_setting_cell_by_address(self):
-        self.table['A1'] = Cell('Textcell')
+        self.table["A1"] = Cell("Textcell")
         cell = self.table[0, 0]
         self.assertEqual(cell.plaintext(), "Textcell")
 
@@ -305,12 +328,12 @@ class TestTableContentAccess(unittest.TestCase):
             self.table[0, 10] = Cell()
 
     def test_set_cell_neg_row_index(self):
-        self.table[-1, 0] = Cell('Textcell')
+        self.table[-1, 0] = Cell("Textcell")
         cell = self.table[3, 0]
         self.assertEqual(cell.plaintext(), "Textcell")
 
     def test_set_cell_neg_column_index(self):
-        self.table[0, -1] = Cell('Textcell')
+        self.table[0, -1] = Cell("Textcell")
         cell = self.table[0, 3]
         self.assertEqual(cell.plaintext(), "Textcell")
 
@@ -321,42 +344,51 @@ class TestTableContentAccess(unittest.TestCase):
             cells = row
             self.assertEqual(len(cells), ncols)
 
+
 class TestRowColumnAccess(unittest.TestCase):
     def setUp(self):
         self.table = Table(xmlnode=etree.XML(SQUAREMATRIX))
 
     def test_get_row_1_by_index(self):
         values = [cell.value for cell in self.table.row(1)]
-        self.assertEqual(values, [5., 6., 7., 8.])
+        self.assertEqual(values, [5.0, 6.0, 7.0, 8.0])
 
     def test_get_row_1_by_address(self):
-        self.assertEqual(tofloats(self.table.row('A2')), [5., 6., 7., 8.])
+        self.assertEqual(tofloats(self.table.row("A2")), [5.0, 6.0, 7.0, 8.0])
 
     def test_row_slice(self):
-        self.assertEqual(tofloats(self.table.row(1)[1:3]), [6., 7.])
+        self.assertEqual(tofloats(self.table.row(1)[1:3]), [6.0, 7.0])
 
     def test_row_index_error(self):
         with self.assertRaises(IndexError):
             self.table.row(4)
 
     def test_row_neg_index(self):
-        self.assertEqual(tofloats(self.table.row(-1)), [13., 14., 15., 16.])
+        self.assertEqual(
+            tofloats(self.table.row(-1)), [13.0, 14.0, 15.0, 16.0]
+        )
 
     def test_get_column_1_by_index(self):
-        self.assertEqual(tofloats(self.table.column(1)), [2., 6., 10., 14.])
+        self.assertEqual(
+            tofloats(self.table.column(1)), [2.0, 6.0, 10.0, 14.0]
+        )
 
     def test_get_column_1_by_address(self):
-        self.assertEqual(tofloats(self.table.column('B2')), [2., 6., 10., 14.])
+        self.assertEqual(
+            tofloats(self.table.column("B2")), [2.0, 6.0, 10.0, 14.0]
+        )
 
     def test_column_slice(self):
-        self.assertEqual(tofloats(self.table.column(1)[1:3]), [6., 10.])
+        self.assertEqual(tofloats(self.table.column(1)[1:3]), [6.0, 10.0])
 
     def test_column_index_error(self):
         with self.assertRaises(IndexError):
             self.table.column(4)
 
     def test_column_neg_index(self):
-        self.assertEqual(tofloats(self.table.column(-1)), [4., 8., 12., 16.])
+        self.assertEqual(
+            tofloats(self.table.column(-1)), [4.0, 8.0, 12.0, 16.0]
+        )
 
     def test_rows(self):
         values = tofloats(chain(*self.table.rows()))
@@ -365,8 +397,26 @@ class TestRowColumnAccess(unittest.TestCase):
 
     def test_columns(self):
         values = tofloats(chain(*self.table.columns()))
-        expected = [1., 5., 9., 13., 2., 6., 10., 14., 3., 7., 11., 15., 4., 8., 12., 16.]
+        expected = [
+            1.0,
+            5.0,
+            9.0,
+            13.0,
+            2.0,
+            6.0,
+            10.0,
+            14.0,
+            3.0,
+            7.0,
+            11.0,
+            15.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+        ]
         self.assertEqual(expected, values)
+
 
 class TestRowColumnInfoAccess(unittest.TestCase):
     def setUp(self):
@@ -374,15 +424,15 @@ class TestRowColumnInfoAccess(unittest.TestCase):
 
     def test_get_row_info(self):
         row_info = self.table.row_info(0)
-        self.assertEqual(row_info.style_name, 'r0')
+        self.assertEqual(row_info.style_name, "r0")
 
     def test_get_row_info_by_address(self):
-        row_info = self.table.row_info('C2')
-        self.assertEqual(row_info.style_name, 'r1')
+        row_info = self.table.row_info("C2")
+        self.assertEqual(row_info.style_name, "r1")
 
     def test_get_row_info_neg_index(self):
         row_info = self.table.row_info(-1)
-        self.assertEqual(row_info.style_name, 'r3')
+        self.assertEqual(row_info.style_name, "r3")
 
     def test_get_row_info_index_error(self):
         with self.assertRaises(IndexError):
@@ -390,19 +440,20 @@ class TestRowColumnInfoAccess(unittest.TestCase):
 
     def test_get_column_info(self):
         column_info = self.table.column_info(0)
-        self.assertEqual(column_info.style_name, 'c0')
+        self.assertEqual(column_info.style_name, "c0")
 
     def test_get_column_info_by_address(self):
-        column_info = self.table.column_info('B3')
-        self.assertEqual(column_info.style_name, 'c1')
+        column_info = self.table.column_info("B3")
+        self.assertEqual(column_info.style_name, "c1")
 
     def test_get_column_info_neg_index(self):
         column_info = self.table.column_info(-1)
-        self.assertEqual(column_info.style_name, 'c3')
+        self.assertEqual(column_info.style_name, "c3")
 
     def test_get_column_info_index_error(self):
         with self.assertRaises(IndexError):
             self.table.column_info(4)
+
 
 class TestCellSpan(unittest.TestCase):
     # this test-case tests only, if cell spanning is available
@@ -411,16 +462,22 @@ class TestCellSpan(unittest.TestCase):
         self.table = Table(name="TEST", size=(10, 10))
 
     def test_set_cell_span(self):
-        self.table.set_cell_span('A1', (3, 3))
-        self.assertEqual((3, 3), self.table['A1'].span, "Span values for cell 'A1' not set.")
-        self.assertTrue(self.table['B2'].covered, "cell 'B1' is not covered")
+        self.table.set_cell_span("A1", (3, 3))
+        self.assertEqual(
+            (3, 3), self.table["A1"].span, "Span values for cell 'A1' not set."
+        )
+        self.assertTrue(self.table["B2"].covered, "cell 'B1' is not covered")
 
     def test_remove_cell_span(self):
-        self.table.set_cell_span('A1', (3, 3))
-        self.table.remove_cell_span('A1')
-        self.assertEqual((1, 1), self.table['A1'].span, "Span values for cell 'A1' should be (1, 1).")
-        self.assertFalse(self.table['B2'].covered, "cell 'B1' is covered")
+        self.table.set_cell_span("A1", (3, 3))
+        self.table.remove_cell_span("A1")
+        self.assertEqual(
+            (1, 1),
+            self.table["A1"].span,
+            "Span values for cell 'A1' should be (1, 1).",
+        )
+        self.assertFalse(self.table["B2"].covered, "cell 'B1' is covered")
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     unittest.main()

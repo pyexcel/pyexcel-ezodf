@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: test TextBody
 # Created: 02.02.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
-from __future__ import unicode_literals, print_function, division
+from __future__ import division, print_function, unicode_literals
+
 __author__ = "mozman <mozman@gmx.at>"
 
 # Standard Library
@@ -14,19 +15,21 @@ except ImportError:
     import unittest
 
 # dependencies
-from ezodf.xmlns import etree, CN
-from ezodf.nodestructurechecker import StreamTextBodyChecker
-
 # objects to test
 from ezodf.body import TextBody
+from ezodf.nodestructurechecker import StreamTextBodyChecker
+from ezodf.xmlns import CN, etree
+
 
 # mocks
 class ODFContentMock:
     def __init__(self, tag):
         self.xmlnode = etree.Element(tag)
+
     @property
     def tag(self):
         return self.xmlnode.tag
+
 
 class TestStreamTextBody(unittest.TestCase):
     def setUp(self):
@@ -37,17 +40,17 @@ class TestStreamTextBody(unittest.TestCase):
         self.assertTrue(result)
 
     def test_checker_epilogue_error(self):
-        body = etree.Element(CN('office:text'))
-        body.append(etree.Element(CN('table:dde-links')))
-        body.append(etree.Element(CN('text:p')))
+        body = etree.Element(CN("office:text"))
+        body.append(etree.Element(CN("table:dde-links")))
+        body.append(etree.Element(CN("text:p")))
 
         result = StreamTextBodyChecker.is_valid(body)
         self.assertFalse(result)
 
     def test_checker_prelude_error(self):
-        body = etree.Element(CN('office:text'))
-        body.append(etree.Element(CN('text:p')))
-        body.append(etree.Element(CN('text:user-field-decls')))
+        body = etree.Element(CN("office:text"))
+        body.append(etree.Element(CN("text:p")))
+        body.append(etree.Element(CN("text:user-field-decls")))
 
         result = StreamTextBodyChecker.is_valid(body)
         self.assertFalse(result)
@@ -73,5 +76,5 @@ class TestStreamTextBody(unittest.TestCase):
         self.assertEqual(body[3].kind, "Heading")
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     unittest.main()

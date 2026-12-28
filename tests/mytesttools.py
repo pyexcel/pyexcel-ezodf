@@ -1,15 +1,18 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: testing tools
 # Created: 30.12.2010
 # Copyright (C) 2010, Manfred Moitzi
 # License: MIT license
-from __future__ import unicode_literals, print_function, division
+from __future__ import division, print_function, unicode_literals
+
 __author__ = "mozman <mozman@gmx.at>"
 
 import os
 import random
+
 from lxml import etree
+
 
 def in_XML(source, target):
     for element in source.strip().split():
@@ -17,20 +20,32 @@ def in_XML(source, target):
             return False
     return True
 
+
 def getdatafile(filename):
     return os.path.join(os.path.dirname(__file__), "data", filename)
 
-SPECFILE = os.path.abspath(os.path.join(os.path.dirname(__file__), os.path.pardir, 'specs', 'OpenDocument-v1.1.odt'))
+
+SPECFILE = os.path.abspath(
+    os.path.join(
+        os.path.dirname(__file__),
+        os.path.pardir,
+        "specs",
+        "OpenDocument-v1.1.odt",
+    )
+)
 SPECFILE_EXISTS = os.path.exists(SPECFILE)
+
 
 def get_n_random_tags(count, tags):
     return (random.choice(tags) for _ in range(count))
 
+
 def create_node(tags):
     nodes = (etree.Element(tag, num=str(num)) for num, tag in enumerate(tags))
-    root = etree.Element('root')
+    root = etree.Element("root")
     root.extend(nodes)
     return root
+
 
 class SimpleStructureChecker:
     def __init__(self, prelude_tags, epilogue_tags):
@@ -68,10 +83,11 @@ class SimpleStructureChecker:
             return False
 
         def is_in_creation_order(nodes):
-            sorted_nodes = sorted(nodes, key=lambda n: int(n.get('num')))
+            sorted_nodes = sorted(nodes, key=lambda n: int(n.get("num")))
             for node1, node2 in zip(nodes, sorted_nodes):
-                if node1.tag != node2.tag or \
-                   node1.get('num') != node2.get('num'):
+                if node1.tag != node2.tag or node1.get("num") != node2.get(
+                    "num"
+                ):
                     return False
             return True
 

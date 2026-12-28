@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-#coding:utf-8
+# coding:utf-8
 # Purpose: test wrapcache
 # Created: 29.01.2011
 # Copyright (C) 2011, Manfred Moitzi
 # License: MIT license
-from __future__ import unicode_literals, print_function, division
+from __future__ import division, print_function, unicode_literals
+
 __author__ = "mozman <mozman@gmx.at>"
 
 # Standard Library
@@ -13,9 +14,9 @@ try:
 except ImportError:
     import unittest
 
+from ezodf import wrapcache
 from ezodf.base import GenericWrapper
 
-from ezodf import wrapcache
 
 class TestWrapCache(unittest.TestCase):
 
@@ -41,5 +42,6 @@ class TestWrapCache(unittest.TestCase):
         copy = wrapcache.wrap(original.xmlnode)
         self.assertTrue(original is not copy)
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     unittest.main()
