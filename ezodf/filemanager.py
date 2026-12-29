@@ -90,8 +90,10 @@ class FileManager(object):
         else:
             tmpfilename = self.tmpfilename(filename)
         zippo = zipfile.ZipFile(tmpfilename, "w", zipfile.ZIP_DEFLATED)
-        self._tozip(zippo)
-        zippo.close()
+        try:
+            self._tozip(zippo)
+        finally:
+            zippo.close()
 
         if write_to_memory:
             # job done
@@ -144,17 +146,17 @@ class FileManager(object):
 
     def _tozip(self, zippo):
         # mimetype file should be the first & uncompressed file in zipfile
-        mimetype = self.directory.pop("mimetype")
+        mimetype = self.directory["mimetype"]
         mimetype.zipinfo.compress_type = zipfile.ZIP_STORED
         zippo.writestr(mimetype.zipinfo, mimetype.tobytes())
         processed = [mimetype.filename]
 
         for file in self.directory.values():
+            if file is mimetype:
+                continue
             zippo.writestr(file.zipinfo, file.tobytes())
             processed.append(file.filename)
 
-        # push mimetype back to directory
-        self.directory["mimetype"] = mimetype
         self._copy_zip_to(zippo, processed)
 
     def _copy_zip_to(self, newzip, ignore=[]):
@@ -182,8 +184,10 @@ class FileManager(object):
     def tobytes(self):
         iobuffer = StringIO()
         zippo = zipfile.ZipFile(iobuffer, "w", zipfile.ZIP_DEFLATED)
-        self._tozip(zippo)
-        zippo.close()
+        try:
+            self._tozip(zippo)
+        finally:
+            zippo.close()
         buffer = iobuffer.getvalue()
         del iobuffer
         return buffer

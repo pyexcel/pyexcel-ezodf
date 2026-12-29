@@ -14,6 +14,8 @@ try:
 except ImportError:
     import unittest
 
+import os
+import tempfile
 import zipfile
 from io import BytesIO
 
@@ -54,6 +56,32 @@ class TestByteStreamManager(unittest.TestCase):
             "mimetype",
             "file 'mimetype' SHOULD be the first written file",
         )
+
+    def test_failed_save_preserves_destination_and_allows_retry(self):
+        class BrokenPart:
+            def tobytes(self):
+                raise ValueError("cannot serialize part")
+
+        original = self.get_empty_odt()
+        fm = ByteStreamManager(original)
+        fm.register("mimetype", fm.get_bytes("mimetype"))
+        fm.register("extra.txt", BrokenPart())
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "existing.odt")
+            with open(path, "wb") as stream:
+                stream.write(original)
+
+            with self.assertRaises(ValueError):
+                fm.save(path)
+            with open(path, "rb") as stream:
+                self.assertEqual(stream.read(), original)
+
+            fm.register("extra.txt", "recovered")
+            fm.save(path)
+            with zipfile.ZipFile(path) as archive:
+                self.assertEqual(archive.namelist()[0], "mimetype")
+                self.assertEqual(archive.read("extra.txt"), b"recovered")
+                self.assertIn("content.xml", archive.namelist())
 
     def test_tobytes_result_type(self):
         fm = ByteStreamManager()
