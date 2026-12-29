@@ -22,11 +22,13 @@ class ByteStreamManager(FileManager):
         super(ByteStreamManager, self).__init__()
 
     def save(self, filename, backup=False):
+        # Finish serialization before opening an existing file for writing.
+        data = self.tobytes()
         if is_stream(filename):
-            filename.write(self.tobytes())
+            filename.write(data)
         else:
             with open(filename, "wb") as fp:
-                fp.write(self.tobytes())
+                fp.write(data)
 
     def has_zip(self):
         return self._zipfile_as_bytes is not None
